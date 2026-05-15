@@ -1,3 +1,183 @@
+from django.contrib.auth.models import User
 from django.db import models
 
-# Create your models here.
+
+class Chat(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="chats",
+        verbose_name="Пользователь",
+    )
+    title = models.CharField(
+        "Название",
+        max_length=255,
+        default="Новый чат",
+    )
+    created_at = models.DateTimeField(
+        "Создан",
+        auto_now_add=True,
+    )
+    updated_at = models.DateTimeField(
+        "Обновлён",
+        auto_now=True,
+    )
+
+    class Meta:
+        verbose_name = "Чат"
+        verbose_name_plural = "Чаты"
+        ordering = ["-updated_at"]
+
+    def __str__(self):
+        return self.title
+
+
+class Category(models.Model):
+    name = models.CharField(
+        "Название",
+        max_length=100,
+        unique=True,
+    )
+    description = models.TextField(
+        "Описание",
+        blank=True,
+    )
+
+    class Meta:
+        verbose_name = "Категория"
+        verbose_name_plural = "Категории"
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+
+class UserRequest(models.Model):
+    STATUS_CHOICES = [
+        ("NEW", "Новый"),
+        ("PROCESSING", "Обрабатывается"),
+        ("COMPLETED", "Завершён"),
+        ("ERROR", "Ошибка"),
+    ]
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="requests",
+        verbose_name="Пользователь",
+    )
+
+    chat = models.ForeignKey(
+        Chat,
+        on_delete=models.CASCADE,
+        related_name="requests",
+        verbose_name="Чат",
+    )
+
+    text = models.TextField(
+        "Текст запроса",
+    )
+
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="requests",
+        verbose_name="Категория",
+    )
+
+    status = models.CharField(
+        "Статус",
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="NEW",
+    )
+
+    created_at = models.DateTimeField(
+        "Создан",
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        "Обновлён",
+        auto_now=True,
+    )
+
+    class Meta:
+        verbose_name = "Запрос"
+        verbose_name_plural = "Запросы"
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"Запрос #{self.id}"
+
+
+class Response(models.Model):
+    request = models.OneToOneField(
+        UserRequest,
+        on_delete=models.CASCADE,
+        related_name="response",
+        verbose_name="Запрос",
+    )
+
+    recommendation = models.TextField(
+        "Рекомендация",
+    )
+
+    model_name = models.CharField(
+        "Модель",
+        max_length=100,
+        default="qwen2.5:3b",
+    )
+
+    processing_time = models.FloatField(
+        "Время обработки (сек.)",
+        null=True,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        "Создан",
+        auto_now_add=True,
+    )
+
+    class Meta:
+        verbose_name = "Ответ"
+        verbose_name_plural = "Ответы"
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"Ответ на запрос #{self.request_id}"
+
+
+class Log(models.Model):
+    LEVEL_CHOICES = [
+        ("INFO", "INFO"),
+        ("WARNING", "WARNING"),
+        ("ERROR", "ERROR"),
+    ]
+
+    level = models.CharField(
+        "Уровень",
+        max_length=10,
+        choices=LEVEL_CHOICES,
+        default="INFO",
+    )
+
+    message = models.TextField(
+        "Сообщение",
+    )
+
+    created_at = models.DateTimeField(
+        "Создан",
+        auto_now_add=True,
+    )
+
+    class Meta:
+        verbose_name = "Журнал"
+        verbose_name_plural = "Журнал событий"
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"[{self.level}] {self.created_at:%Y-%m-%d %H:%M:%S}"
