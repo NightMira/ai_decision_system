@@ -1,35 +1,97 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Decision Support System</title>
-</head>
-<body>
-    <h1>AI Decision Support System</h1>
+{% extends "base.html" %}
 
-    <form method="post">
-        {% csrf_token %}
-        <textarea
-            name="prompt"
-            rows="8"
-            cols="80"
-            placeholder="Введите запрос..."
-        >{{ prompt }}</textarea>
-        <br>
-        <button type="submit">
-            Отправить
-        </button>
-    </form>
+{% block title %}AI Decision Support System{% endblock %}
 
-    {% if answer %}
-        <hr>
-        <h2>Ответ модели</h2>
-        <pre>{{ answer }}</pre>
+{% block content %}
+<div class="layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>AI DSS</h1>
 
-        {% if elapsed %}
-            <p>Время генерации: {{ elapsed|floatformat:2 }} сек.</p>
-        {% endif %}
-    {% endif %}
-</body>
-</html>
+            <a href="/" class="new-chat-btn">
+                + Новый чат
+            </a>
+        </div>
+
+        <nav class="chat-list">
+            {% for item in chats %}
+                <a
+                    href="/?chat={{ item.id }}"
+                    class="chat-item {% if chat and chat.id == item.id %}active{% endif %}"
+                >
+                    {{ item.title }}
+                </a>
+            {% empty %}
+                <div class="chat-item active">
+                    Диалогов пока нет
+                </div>
+            {% endfor %}
+        </nav>
+    </aside>
+
+    <main class="chat-main">
+        <header class="chat-header">
+            <h2>AI Decision Support System</h2>
+            <p>Локальная LLM на базе Qwen + Ollama</p>
+        </header>
+
+        <section class="messages">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message {% if message.role == 'user' %}user-message{% else %}assistant-message{% endif %}">
+                        <div class="message-role">
+                            {% if message.role == 'user' %}
+                                Вы
+                            {% else %}
+                                AI
+                            {% endif %}
+                        </div>
+
+                        <div class="message-content">
+                            {{ message.content|linebreaksbr }}
+                        </div>
+
+                        {% if message.elapsed %}
+                            <div class="message-meta">
+                                Время генерации:
+                                {{ message.elapsed|floatformat:2 }} сек.
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <h3>Добро пожаловать в AI Decision Support System</h3>
+                    <p>
+                        Введите запрос для получения интеллектуальной рекомендации.
+                    </p>
+                </div>
+            {% endif %}
+        </section>
+
+        <footer class="chat-input-area">
+            <form method="post" class="chat-form">
+                {% csrf_token %}
+
+                {% if chat %}
+                    <input type="hidden" name="chat_id" value="{{ chat.id }}">
+                {% endif %}
+
+                <div class="input-container">
+                    <textarea
+                        name="prompt"
+                        id="prompt-input"
+                        rows="1"
+                        placeholder="Введите ваш запрос..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="send-button">
+                        Отправить
+                    </button>
+                </div>
+            </form>
+        </footer>
+    </main>
+</div>
+{% endblock %}
