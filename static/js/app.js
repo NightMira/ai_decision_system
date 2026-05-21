@@ -60,3 +60,63 @@ document.addEventListener("DOMContentLoaded", () => {
     updateButtonState();
     scrollToBottom();
 });
+
+// ================================
+// Sidebar collapse
+// ================================
+
+document.addEventListener("DOMContentLoaded", () => {
+    const layout = document.querySelector(".layout");
+    const toggleButton = document.getElementById("sidebar-toggle");
+
+    if (!layout || !toggleButton) {
+        return;
+    }
+
+    const STORAGE_KEY = "sidebarCollapsed";
+
+    // // Восстановление состояния из localStorage
+    // const isCollapsed = localStorage.getItem(STORAGE_KEY) === "true";
+
+    // if (isCollapsed) {
+    //     layout.classList.add("sidebar-collapsed");
+    // }
+
+    // Обработка нажатия на кнопку
+    toggleButton.addEventListener("click", () => {
+        layout.classList.toggle("sidebar-collapsed");
+
+        const collapsed = layout.classList.contains(
+            "sidebar-collapsed"
+        );
+
+        // localStorage.setItem(
+        //     STORAGE_KEY,
+        //     String(collapsed)
+        // );
+
+        // Обновляем подсказку
+        toggleButton.title = collapsed
+            ? "Показать меню"
+            : "Скрыть меню";
+
+        toggleButton.setAttribute(
+            "aria-label",
+            toggleButton.title
+        );
+    });
+
+    // Установка корректного title после загрузки
+    const collapsed = layout.classList.contains(
+        "sidebar-collapsed"
+    );
+
+    toggleButton.title = collapsed
+        ? "Показать меню"
+        : "Скрыть меню";
+
+    toggleButton.setAttribute(
+        "aria-label",
+        toggleButton.title
+    );
+});

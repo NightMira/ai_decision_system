@@ -6,8 +6,10 @@ from .models import (
     Log,
     Response,
     UserRequest,
+    UserSettings,
 )
 
+admin.site.register(UserSettings)
 
 @admin.register(Chat)
 class ChatAdmin(admin.ModelAdmin):

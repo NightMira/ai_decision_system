@@ -2,6 +2,99 @@ from django.contrib.auth.models import User
 from django.db import models
 
 
+class Profile(models.Model):
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="profile",
+        verbose_name="Пользователь",
+    )
+    avatar = models.ImageField(
+        "Аватар",
+        upload_to="avatars/",
+        blank=True,
+        null=True,
+    )
+    full_name = models.CharField(
+        "Полное имя",
+        max_length=255,
+        blank=True,
+    )
+    email = models.EmailField(
+        "Email",
+        blank=True,
+    )
+    is_completed = models.BooleanField(
+        "Профиль заполнен",
+        default=False,
+    )
+    created_at = models.DateTimeField(
+        "Создан",
+        auto_now_add=True,
+    )
+    updated_at = models.DateTimeField(
+        "Обновлён",
+        auto_now=True,
+    )
+
+    class Meta:
+        verbose_name = "Профиль"
+        verbose_name_plural = "Профили"
+        ordering = ["user__username"]
+
+    def __str__(self):
+        return self.full_name or self.user.username
+
+class UserSettings(models.Model):
+    THEME_CHOICES = [
+        ("system", "Системная"),
+        ("light", "Светлая"),
+        ("dark", "Тёмная"),
+    ]
+
+    LANGUAGE_CHOICES = [
+        ("ru", "Русский"),
+        ("en", "English"),
+    ]
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="settings",
+        verbose_name="Пользователь",
+    )
+
+    theme = models.CharField(
+        "Тема",
+        max_length=20,
+        choices=THEME_CHOICES,
+        default="system",
+    )
+
+    language = models.CharField(
+        "Язык интерфейса",
+        max_length=10,
+        choices=LANGUAGE_CHOICES,
+        default="ru",
+    )
+
+    created_at = models.DateTimeField(
+        "Создан",
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        "Обновлён",
+        auto_now=True,
+    )
+
+    class Meta:
+        verbose_name = "Настройки пользователя"
+        verbose_name_plural = "Настройки пользователей"
+
+    def __str__(self):
+        return f"Настройки {self.user.username}"
+
 class Chat(models.Model):
     user = models.ForeignKey(
         User,
@@ -128,7 +221,7 @@ class Response(models.Model):
     model_name = models.CharField(
         "Модель",
         max_length=100,
-        default="qwen2.5:3b",
+        default="qwen3:8b",
     )
 
     processing_time = models.FloatField(

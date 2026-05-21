@@ -2,8 +2,9 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import get_user_model
 
-User = get_user_model()
+from .models import Profile, UserSettings
 
+User = get_user_model()
 
 class RegisterForm(UserCreationForm):
     email = forms.EmailField(
@@ -33,3 +34,48 @@ class RegisterForm(UserCreationForm):
                 "class": "form-control",
                 "placeholder": placeholders.get(field_name, field.label),
             })
+
+class ProfileSetupForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = [
+            "avatar",
+            "full_name",
+            "email",
+        ]
+        widgets = {
+            "full_name": forms.TextInput(
+                attrs={
+                    "placeholder": "Иван Иванов",
+                }
+            ),
+            "email": forms.EmailInput(
+                attrs={
+                    "placeholder": "user@example.com",
+                }
+            ),
+        }
+
+    def save(self, commit=True):
+        profile = super().save(commit=False)
+
+        profile.is_completed = any(
+            [
+                profile.full_name,
+                profile.email,
+                bool(profile.avatar),
+            ]
+        )
+
+        if commit:
+            profile.save()
+
+        return profile
+    
+class UserSettingsForm(forms.ModelForm):
+    class Meta:
+        model = UserSettings
+        fields = [
+            "theme",
+            "language",
+        ]
