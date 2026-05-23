@@ -1,0 +1,13 @@
+<div class="message assistant-message">
+    <div class="message-role">
+        Assistant
+    </div>
+
+    <div class="message-content">
+        {{ message.content|linebreaksbr }}
+    </div>
+
+    <div class="message-meta">
+        {{ message.created_at|date:"H:i" }}
+    </div>
+</div>

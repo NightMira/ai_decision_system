@@ -10,11 +10,6 @@
     width: 100%;
     max-width: 520px;
     padding: 40px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background: var(--bg-secondary);
-    backdrop-filter: blur(24px);
-    box-shadow: var(--shadow);
 }
 
 .auth-card h1 {
@@ -23,7 +18,7 @@
     text-align: center;
 }
 
-.auth-card p {
+.auth-card > p {
     margin-bottom: 24px;
     color: var(--text-secondary);
     line-height: 1.6;
@@ -38,27 +33,6 @@
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-}
-
-.auth-card input,
-.auth-card textarea,
-.auth-card select {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-primary);
-    font: inherit;
-    outline: none;
-    transition: var(--transition);
-}
-
-.auth-card input:focus,
-.auth-card textarea:focus,
-.auth-card select:focus {
-    border-color: rgba(138, 43, 226, 0.35);
-    box-shadow: 0 0 24px rgba(138, 43, 226, 0.12);
 }
 
 .auth-card ul.errorlist {
@@ -85,6 +59,7 @@
 .auth-footer a {
     color: var(--text-primary);
     font-weight: 600;
+    transition: var(--transition);
 }
 
 .auth-footer a:hover {

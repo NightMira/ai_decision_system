@@ -1,5 +1,18 @@
-@import url(base.css);
-@import url(auth.css);
-@import url(chat.css);
-@import url(sidebar.css);
-@import url(profile.css);
+@import url("./base/variables.css");
+@import url("./base/reset.css");
+@import url("./base/typography.css");
+@import url("./base/layout.css");
+
+@import url("./components/buttons.css");
+@import url("./components/cards.css");
+@import url("./components/forms.css");
+@import url("./components/sidebar.css");
+@import url("./components/messages.css");
+@import url("./components/search.css");
+
+@import url("./pages/auth.css");
+@import url("./pages/profile.css");
+@import url("./pages/chat.css");
+
+@import url("./utilities/animations.css");
+@import url("./utilities/helpers.css");

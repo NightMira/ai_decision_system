@@ -1,0 +1,21 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <h1>403</h1>
+
+        <p>
+            У вас нет прав для доступа к этой странице.
+        </p>
+
+        <div class="auth-footer">
+            <a href="{% url 'chat' %}">Вернуться в чат</a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+<div class="chat-input-area">
+    <form
+        method="post"
+        class="chat-form"
+        id="chat-form"
+    >
+        {% csrf_token %}
+
+        <div class="input-container">
+            <textarea
+                name="message"
+                id="message-input"
+                rows="1"
+                placeholder="Введите сообщение..."
+                required
+            ></textarea>
+
+            <button
+                type="submit"
+                id="send-button"
+            >
+                Отправить
+            </button>
+        </div>
+    </form>
+</div>

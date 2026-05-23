@@ -1,0 +1,15 @@
+<div class="message error-message">
+    <div class="message-role">
+        System Error
+    </div>
+
+    <div class="message-content">
+        {{ error_text }}
+    </div>
+
+    {% if error_time %}
+        <div class="message-meta">
+            {{ error_time }}
+        </div>
+    {% endif %}
+</div>

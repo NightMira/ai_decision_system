@@ -1,0 +1,7 @@
+{% if message.role == "user" %}
+    {% include "chat/components/message_user.html" %}
+{% elif message.role == "assistant" %}
+    {% include "chat/components/message_assistant.html" %}
+{% else %}
+    {% include "chat/components/error_message.html" with error_text=message.content error_time=message.created_at|date:"H:i" %}
+{% endif %}

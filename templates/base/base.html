@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% include "includes/head.html" %}
+</head>
+
+<body class="theme-dark">
+    <div class="app-shell">
+        <div class="layout">
+            {% include "base/sidebar.html" %}
+
+            <main class="chat-main">
+                {% block chat_header %}
+                    {% include "base/chat_header.html" %}
+                {% endblock %}
+
+                {% block content %}
+                {% endblock %}
+
+                {% block chat_input %}
+                    {% include "base/chat_input.html" %}
+                {% endblock %}
+            </main>
+        </div>
+    </div>
+
+    {% include "includes/notifications.html" %}
+    {% include "includes/scripts.html" %}
+</body>
+</html>

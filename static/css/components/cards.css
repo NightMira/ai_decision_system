@@ -1,0 +1,301 @@
+/* =========================
+   Base Glass Card
+========================= */
+
+.glass-card {
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--bg-secondary);
+
+    backdrop-filter: var(--blur-lg);
+
+    box-shadow: var(--shadow-lg);
+}
+
+/* =========================
+   Card Variants
+========================= */
+
+.card {
+    padding: var(--space-8);
+}
+
+.card-sm {
+    padding: var(--space-5);
+}
+
+.card-md {
+    padding: var(--space-8);
+}
+
+.card-lg {
+    padding: var(--space-10);
+}
+
+/* =========================
+   Interactive Card
+========================= */
+
+.card-interactive {
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.card-interactive:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(138, 43, 226, 0.20);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.50),
+        0 0 30px rgba(138, 43, 226, 0.12);
+}
+
+/* =========================
+   Card Header
+========================= */
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-4);
+
+    margin-bottom: var(--space-6);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    color: var(--text-primary);
+}
+
+.card-subtitle {
+    margin-top: var(--space-2);
+
+    color: var(--text-secondary);
+
+    line-height: 1.6;
+}
+
+/* =========================
+   Card Content
+========================= */
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-5);
+}
+
+/* =========================
+   Card Footer
+========================= */
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: var(--space-3);
+
+    margin-top: var(--space-8);
+}
+
+/* =========================
+   Profile Card
+========================= */
+
+.profile-card {
+    width: 100%;
+    max-width: 720px;
+}
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-6);
+
+    margin-bottom: var(--space-8);
+}
+
+.profile-card-avatar {
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 4px solid rgba(138, 43, 226, 0.35);
+
+    box-shadow:
+        0 0 40px rgba(138, 43, 226, 0.20);
+
+    flex-shrink: 0;
+}
+
+.profile-card-user {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-card-name {
+    margin-bottom: var(--space-2);
+
+    font-size: 2rem;
+}
+
+.profile-card-username {
+    color: var(--text-secondary);
+}
+
+/* =========================
+   Auth Card
+========================= */
+
+.auth-card {
+    width: 100%;
+    max-width: 520px;
+}
+
+/* =========================
+   Setup Card
+========================= */
+
+.profile-setup-card {
+    width: 100%;
+    max-width: 640px;
+}
+
+/* =========================
+   Message Card
+========================= */
+
+.message-card {
+    width: 100%;
+    max-width: var(--content-max-width);
+
+    padding: var(--space-6);
+
+    border-radius: var(--radius-lg);
+
+    backdrop-filter: var(--blur-md);
+
+    box-shadow: var(--shadow-md);
+}
+
+.message-card-user {
+    align-self: flex-end;
+
+    background: rgba(138, 43, 226, 0.14);
+
+    border: 1px solid rgba(138, 43, 226, 0.24);
+}
+
+.message-card-assistant {
+    align-self: center;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid var(--border);
+}
+
+.message-card-error {
+    background: rgba(255, 80, 80, 0.08);
+
+    border: 1px solid rgba(255, 80, 80, 0.25);
+}
+
+/* =========================
+   Detail Card
+========================= */
+
+.detail-card {
+    padding: 18px 20px;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.detail-card-label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 0.85rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.08em;
+
+    color: var(--text-secondary);
+}
+
+.detail-card-value {
+    color: var(--text-primary);
+}
+
+/* =========================
+   Empty State Card
+========================= */
+
+.empty-state-card {
+    margin: auto;
+
+    max-width: 720px;
+
+    text-align: center;
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+    .card,
+    .card-md,
+    .card-lg {
+        padding: var(--space-6);
+    }
+
+    .profile-card-header {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .profile-card-avatar {
+        width: 96px;
+        height: 96px;
+    }
+
+    .profile-card-name {
+        font-size: 1.6rem;
+    }
+
+    .message-card {
+        max-width: 100%;
+    }
+
+    .message-card-assistant {
+        align-self: stretch;
+    }
+
+    .card-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

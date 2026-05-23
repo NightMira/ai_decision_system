@@ -1,0 +1,12 @@
+<div
+    class="messages"
+    id="messages"
+>
+    {% if messages %}
+        {% for message in messages %}
+            {% include "chat/partials/message.html" %}
+        {% endfor %}
+    {% else %}
+        {% include "chat/partials/empty_state.html" %}
+    {% endif %}
+</div>

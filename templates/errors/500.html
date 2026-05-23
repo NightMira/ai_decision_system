@@ -1,0 +1,32 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+500 — Server Error
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>500</h1>
+
+        <p>
+            Internal server error occurred.
+            Please try again later.
+        </p>
+
+        <div class="profile-actions">
+            <a href="{% url 'chat_list' %}" class="primary-btn">
+                Back to chats
+            </a>
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="window.location.reload();"
+            >
+                Reload page
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

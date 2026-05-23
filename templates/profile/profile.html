@@ -1,0 +1,109 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Профиль
+{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <div class="profile-card-header">
+
+            {% if profile.avatar %}
+                <img
+                    src="{{ profile.avatar.url }}"
+                    alt="Avatar"
+                    class="profile-card-avatar"
+                >
+            {% else %}
+                <div class="profile-card-avatar bubble flex-center">
+                    {{ request.user.username|first|upper }}
+                </div>
+            {% endif %}
+
+            <div class="profile-card-user">
+
+                <h1 class="profile-card-name">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </h1>
+
+                <div class="profile-card-username">
+                    @{{ request.user.username }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="profile-details">
+
+            <div class="profile-detail">
+                <span class="profile-detail-label">
+                    Email
+                </span>
+
+                <div class="profile-detail-value">
+                    {{ request.user.email|default:"Не указан" }}
+                </div>
+            </div>
+
+            <div class="profile-detail">
+                <span class="profile-detail-label">
+                    Bio
+                </span>
+
+                <div class="profile-detail-value">
+                    {{ profile.bio|default:"Описание отсутствует" }}
+                </div>
+            </div>
+
+            <div class="profile-detail">
+                <span class="profile-detail-label">
+                    Дата регистрации
+                </span>
+
+                <div class="profile-detail-value">
+                    {{ request.user.date_joined|date:"d.m.Y" }}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="profile-menu">
+
+            <a
+                href="{% url 'profile_edit' %}"
+                class="primary-btn"
+            >
+                Редактировать профиль
+            </a>
+
+            <a
+                href="{% url 'chat_list' %}"
+                class="secondary-btn"
+            >
+                Вернуться к чатам
+            </a>
+
+            <form
+                method="post"
+                action="{% url 'logout' %}"
+            >
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="secondary-btn logout-btn"
+                >
+                    Выйти
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

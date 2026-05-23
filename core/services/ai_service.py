@@ -2,6 +2,7 @@ import os
 import time
 
 import requests
+import ollama
 
 
 # Параметры генерации для Qwen3:8b
@@ -52,31 +53,64 @@ SYSTEM_PROMPT = """
 """.strip()
 
 
-def generate_response(prompt: str) -> tuple[str, float]:
-    """
-    Отправляет запрос в Ollama и возвращает:
-    - сгенерированный текст;
-    - время генерации в секундах.
-    """
-    start_time = time.time()
+def generate_response(prompt, messages=None):
+    try:
+        if messages is None:
+            messages = [{"role": "user", "content": prompt}]
 
-    response = requests.post(
-        f"{OLLAMA_HOST}/api/generate",
-        json={
-            "model": OLLAMA_MODEL,
-            "system": SYSTEM_PROMPT,
-            "prompt": prompt,
-            "stream": False,
-            "options": OLLAMA_OPTIONS,
-        },
-        timeout=600,
-    )
+        response = ollama.chat(
+            model="qwen3:8b",
+            messages=messages,
+        )
 
-    response.raise_for_status()
+        content = response["message"]["content"].strip()
 
-    data = response.json()
-    generated_text = data.get("response", "").strip()
+        if not content:
+            raise ValueError("Модель вернула пустой ответ")
 
-    processing_time = time.time() - start_time
+        return content
 
-    return generated_text, processing_time
+    except Exception as error:
+        raise RuntimeError(f"Ollama generation error: {error}")
+
+
+def generate_chat_title(first_message: str) -> str:
+    try:
+        system_prompt = (
+            "Сгенерируй краткое название чата на русском языке. "
+            "Название максимум 6 слов. "
+            "Без кавычек и точки."
+        )
+
+        response = ollama.chat(
+            model="qwen3:8b",
+            messages=[
+                {
+                    "role": "system",
+                    "content": system_prompt,
+                },
+                {
+                    "role": "user",
+                    "content": first_message,
+                },
+            ],
+        )
+
+        title = response["message"]["content"]
+
+        title = (
+            title
+            .replace('"', "")
+            .replace("«", "")
+            .replace("»", "")
+            .replace("\n", " ")
+            .strip()
+        )
+
+        title = " ".join(title.split())
+        title = title[:80]
+
+        return title or "Новый чат"
+
+    except Exception:
+        return "Новый чат"

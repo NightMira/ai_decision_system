@@ -1,0 +1,133 @@
+/* =========================
+   Color System
+========================= */
+
+:root {
+    /* Backgrounds */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: rgba(17, 17, 26, 0.88);
+    --bg-tertiary: rgba(26, 26, 46, 0.92);
+
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b8;
+    --text-muted: #6b7280;
+
+    /* Accent */
+    --accent: #8a2be2;
+    --accent-hover: #9d4dff;
+    --accent-active: #6f45ff;
+    --accent-glow: rgba(138, 43, 226, 0.45);
+
+    /* States */
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+
+    /* Borders */
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+
+    /* Glass */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-hover: rgba(255, 255, 255, 0.05);
+
+    /* Shadows */
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.18);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.28);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+    --shadow-accent:
+        0 0 30px rgba(138, 43, 226, 0.25);
+
+    /* Radius */
+    --radius-xs: 6px;
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-full: 999px;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+
+    /* Typography */
+    --font-base:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    --font-mono:
+        "JetBrains Mono",
+        "Fira Code",
+        monospace;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition: 0.25s ease;
+    --transition-slow: 0.35s ease;
+
+    /* Blur */
+    --blur-sm: blur(12px);
+    --blur-md: blur(20px);
+    --blur-lg: blur(24px);
+
+    /* Z-index */
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-overlay: 500;
+    --z-modal: 1000;
+
+    /* Layout */
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 88px;
+
+    --header-height: 72px;
+    --input-area-height: 96px;
+
+    --content-max-width: 900px;
+}
+
+/* =========================
+   Light Theme
+========================= */
+
+body.theme-light {
+    --bg-primary: #f5f7fb;
+    --bg-secondary: rgba(255, 255, 255, 0.88);
+    --bg-tertiary: rgba(240, 240, 250, 0.92);
+
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.14);
+
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-hover: rgba(255, 255, 255, 0.82);
+
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.16);
+}
+
+/* =========================
+   Dark Theme
+========================= */
+
+body.theme-dark,
+body.theme-system {
+    color-scheme: dark;
+}

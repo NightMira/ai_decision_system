@@ -1,0 +1,25 @@
+{% if results %}
+    {% for result in results %}
+        <a
+            href="#message-{{ result.id }}"
+            class="search-result-item"
+            data-message-id="{{ result.id }}"
+        >
+            <div class="search-result-title">
+                {% if result.role == "user" %}
+                    You
+                {% else %}
+                    Assistant
+                {% endif %}
+            </div>
+
+            <div class="search-result-snippet">
+                {{ result.content|truncatechars:120 }}
+            </div>
+        </a>
+    {% endfor %}
+{% else %}
+    <div class="search-empty">
+        Ничего не найдено
+    </div>
+{% endif %}

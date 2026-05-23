@@ -1,0 +1,68 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+Редактирование профиля
+{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <div class="profile-card-header">
+
+            {% if request.user.profile.avatar %}
+                <img
+                    src="{{ request.user.profile.avatar.url }}"
+                    alt="Avatar"
+                    class="profile-card-avatar"
+                >
+            {% else %}
+                <div class="profile-card-avatar bubble flex-center">
+                    {{ request.user.username|first|upper }}
+                </div>
+            {% endif %}
+
+            <div class="profile-card-user">
+                <h1 class="profile-card-name">
+                    Редактирование профиля
+                </h1>
+
+                <div class="profile-card-username">
+                    @{{ request.user.username }}
+                </div>
+            </div>
+
+        </div>
+
+        <form
+            method="post"
+            enctype="multipart/form-data"
+        >
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="profile-actions">
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+                    Сохранить
+                </button>
+
+                <a
+                    href="{% url 'profile' %}"
+                    class="secondary-btn"
+                >
+                    Отмена
+                </a>
+
+            </div>
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}

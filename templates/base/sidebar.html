@@ -1,0 +1,104 @@
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+    <div class="sidebar-header">
+        <div class="sidebar-brand">
+            <h1>NeuroChat</h1>
+
+            <div class="sidebar-header-actions">
+                <a
+                    href="{% url 'new_chat' %}"
+                    class="primary-btn new-chat-btn"
+                >
+                    Новый чат
+                </a>
+            </div>
+        </div>
+
+        <button
+            type="button"
+            class="sidebar-toggle-btn"
+            id="sidebar-toggle"
+            aria-label="Свернуть sidebar"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 19.5L8.25 12l7.5-7.5"
+                />
+            </svg>
+        </button>
+    </div>
+
+    <div class="chat-search">
+        <input
+            type="text"
+            id="chat-search"
+            placeholder="Поиск чатов..."
+            autocomplete="off"
+        >
+    </div>
+
+    <nav
+        class="chat-list"
+        id="chat-list"
+    >
+        {% for chat in chats %}
+            <a
+                href="{% url 'chat_detail' chat.id %}"
+                class="chat-item {% if current_chat and current_chat.id == chat.id %}active{% endif %}"
+                data-chat-title="{{ chat.title|lower }}"
+            >
+                {{ chat.title }}
+            </a>
+        {% empty %}
+            <div class="empty-state-sm">
+                <p>Чатов пока нет</p>
+            </div>
+        {% endfor %}
+    </nav>
+
+    <div
+        class="no-chat-results hidden"
+        id="no-chat-results"
+    >
+        Ничего не найдено
+    </div>
+
+    <div class="sidebar-profile">
+        <a
+            href="{% url 'profile' %}"
+            class="profile-link"
+        >
+            {% if request.user.profile.avatar %}
+                <img
+                    src="{{ request.user.profile.avatar.url }}"
+                    alt="Avatar"
+                    class="profile-avatar"
+                >
+            {% else %}
+                <div class="profile-avatar bubble flex-center">
+                    {{ request.user.username|first|upper }}
+                </div>
+            {% endif %}
+
+            <div class="profile-info">
+                <div class="profile-name">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </div>
+
+                <div class="profile-username">
+                    @{{ request.user.username }}
+                </div>
+            </div>
+        </a>
+    </div>
+</aside>

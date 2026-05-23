@@ -122,7 +122,7 @@ class Chat(models.Model):
         ordering = ["-updated_at"]
 
     def __str__(self):
-        return self.title
+        return self.title or "Новый чат"
 
 
 class Category(models.Model):

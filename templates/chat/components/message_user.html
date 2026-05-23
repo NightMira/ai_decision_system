@@ -1,0 +1,13 @@
+<div class="message user-message">
+    <div class="message-role">
+        You
+    </div>
+
+    <div class="message-content">
+        {{ message.content|linebreaksbr }}
+    </div>
+
+    <div class="message-meta">
+        {{ message.created_at|date:"H:i" }}
+    </div>
+</div>

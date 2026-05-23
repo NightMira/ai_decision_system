@@ -1,0 +1,326 @@
+/* =========================
+   Sidebar
+========================= */
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+
+    padding: var(--space-4);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-4);
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    background: var(--bg-secondary);
+
+    border-right: 1px solid var(--border);
+
+    backdrop-filter: var(--blur-lg);
+
+    transition:
+        width var(--transition-slow),
+        padding var(--transition-slow);
+}
+
+/* =========================
+   Sidebar Header
+========================= */
+
+.sidebar-header {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--space-3);
+}
+
+.sidebar-brand {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-brand h1 {
+    margin-bottom: var(--space-3);
+
+    font-size: 1.4rem;
+}
+
+.sidebar-header-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.sidebar-header-actions .new-chat-btn {
+    flex: 1;
+}
+
+/* =========================
+   New Chat Button
+========================= */
+
+.new-chat-btn {
+    width: 100%;
+}
+
+/* =========================
+   Chat List
+========================= */
+
+.chat-list {
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding-right: 4px;
+}
+
+/* =========================
+   Chat Item
+========================= */
+
+.chat-item {
+    display: block;
+
+    padding: 12px 14px;
+
+    border-radius: var(--radius-sm);
+
+    background: rgba(255, 255, 255, 0.03);
+
+    color: var(--text-secondary);
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.chat-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+
+    color: var(--text-primary);
+}
+
+.chat-item.active {
+    background: rgba(138, 43, 226, 0.14);
+
+    color: #ffffff;
+
+    border: 1px solid rgba(138, 43, 226, 0.25);
+}
+
+/* =========================
+   Sidebar Profile
+========================= */
+
+.sidebar-profile {
+    margin-top: auto;
+
+    padding-top: var(--space-3);
+
+    border-top: 1px solid var(--border);
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-3);
+
+    padding: 12px;
+
+    border-radius: var(--radius-md);
+
+    background: rgba(255, 255, 255, 0.03);
+
+    transition:
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.profile-link:hover {
+    background: rgba(138, 43, 226, 0.08);
+
+    box-shadow:
+        0 0 20px rgba(138, 43, 226, 0.08);
+}
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    flex-shrink: 0;
+
+    border: 2px solid rgba(138, 43, 226, 0.25);
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-name {
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.profile-username {
+    margin-top: 2px;
+
+    font-size: 0.85rem;
+
+    color: var(--text-secondary);
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+/* =========================
+   Bubble
+========================= */
+
+.bubble {
+    display: none;
+}
+
+/* =========================
+   Collapsed Sidebar
+========================= */
+
+.layout.sidebar-collapsed .sidebar {
+    width: var(--sidebar-collapsed-width);
+
+    padding: 16px 12px;
+}
+
+.layout.sidebar-collapsed .sidebar-brand,
+.layout.sidebar-collapsed .chat-list,
+.layout.sidebar-collapsed .profile-info,
+.layout.sidebar-collapsed .new-chat-btn {
+    display: none;
+}
+
+.layout.sidebar-collapsed .sidebar-header {
+    justify-content: center;
+}
+
+.layout.sidebar-collapsed .sidebar-header-actions {
+    justify-content: center;
+}
+
+.layout.sidebar-collapsed .sidebar-profile {
+    display: flex;
+    justify-content: center;
+
+    border-top: none;
+
+    padding-top: 0;
+}
+
+.layout.sidebar-collapsed .profile-link {
+    justify-content: center;
+
+    padding: 8px;
+
+    background: transparent;
+}
+
+.layout.sidebar-collapsed .profile-avatar {
+    margin: 0;
+}
+
+.layout.sidebar-collapsed .bubble {
+    display: flex;
+
+    gap: 10px;
+
+    padding: 8px;
+}
+
+.layout.sidebar-collapsed .sidebar-toggle-btn svg {
+    transform: rotate(180deg);
+}
+
+/* =========================
+   Scrollbar
+========================= */
+
+.chat-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-list::-webkit-scrollbar-thumb {
+    background: rgba(138, 43, 226, 0.35);
+
+    border-radius: var(--radius-full);
+}
+
+.chat-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(138, 43, 226, 0.55);
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .layout.sidebar-collapsed .sidebar {
+        width: 100%;
+    }
+
+    .layout.sidebar-collapsed .sidebar-brand,
+    .layout.sidebar-collapsed .chat-list,
+    .layout.sidebar-collapsed .profile-info,
+    .layout.sidebar-collapsed .new-chat-btn {
+        display: initial;
+    }
+
+    .layout.sidebar-collapsed .bubble {
+        display: none;
+    }
+
+    .layout.sidebar-collapsed .sidebar-toggle-btn svg {
+        transform: none;
+    }
+}

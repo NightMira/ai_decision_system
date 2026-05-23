@@ -1,0 +1,32 @@
+<header class="chat-header">
+    {% if current_chat %}
+        <h2>
+            {{ current_chat.title }}
+        </h2>
+
+        <p>
+            AI-ассистент готов к диалогу
+        </p>
+    {% else %}
+        <h2>
+            Новый чат
+        </h2>
+
+        <p>
+            Начните общение с AI
+        </p>
+    {% endif %}
+
+    {% if current_chat %}
+        <div class="message-search">
+            <input
+                type="text"
+                id="message-search"
+                placeholder="Поиск по сообщениям..."
+                autocomplete="off"
+            >
+
+            <div id="message-search-results"></div>
+        </div>
+    {% endif %}
+</header>
