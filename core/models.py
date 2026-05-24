@@ -65,28 +65,15 @@ class UserSettings(models.Model):
     )
 
     theme = models.CharField(
-        "Тема",
-        max_length=20,
-        choices=THEME_CHOICES,
-        default="system",
+        "Тема", max_length=20, choices=THEME_CHOICES, default="system"
     )
 
     language = models.CharField(
-        "Язык интерфейса",
-        max_length=10,
-        choices=LANGUAGE_CHOICES,
-        default="ru",
+        "Язык интерфейса", max_length=10, choices=LANGUAGE_CHOICES, default="ru"
     )
 
-    created_at = models.DateTimeField(
-        "Создан",
-        auto_now_add=True,
-    )
-
-    updated_at = models.DateTimeField(
-        "Обновлён",
-        auto_now=True,
-    )
+    created_at = models.DateTimeField("Создан", auto_now_add=True)
+    updated_at = models.DateTimeField("Обновлён", auto_now=True)
 
     class Meta:
         verbose_name = "Настройки пользователя"

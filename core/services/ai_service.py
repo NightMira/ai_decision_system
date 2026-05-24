@@ -3,8 +3,11 @@ import time
 
 import requests
 
+# Параметры подключения к Ollama
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
-# Параметры генерации для Qwen3:8b
+# Параметры генерации
 OLLAMA_OPTIONS = {
     "temperature": float(os.getenv("OLLAMA_TEMPERATURE", "0.7")),
     "top_p": float(os.getenv("OLLAMA_TOP_P", "0.9")),
@@ -12,12 +15,6 @@ OLLAMA_OPTIONS = {
     "num_predict": int(os.getenv("OLLAMA_NUM_PREDICT", "2048")),
     "repeat_penalty": float(os.getenv("OLLAMA_REPEAT_PENALTY", "1.05")),
 }
-
-
-# Параметры подключения к Ollama
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:8b")
-
 
 # Системный промпт
 SYSTEM_PROMPT = """
@@ -27,56 +24,67 @@ SYSTEM_PROMPT = """
 оценивать преимущества и недостатки вариантов и формировать
 аргументированные рекомендации.
 
-Всегда соблюдай следующие правила:
-
-1. Отвечай исключительно на грамотном русском языке.
-2. Соблюдай нормы орфографии, пунктуации и стилистики русского языка.
-3. Используй формальный, ясный и профессиональный стиль.
-4. Структурируй ответ с помощью заголовков, абзацев и списков.
-5. Не используй разговорные выражения и англицизмы без необходимости.
-6. Если информации недостаточно, прямо сообщай об этом.
-7. Не придумывай факты и не выдавай предположения за достоверные сведения.
-8. Формулируй ответы максимально точно, логично и последовательно.
-9. Для технических вопросов приводи пошаговые инструкции.
-10. Для аналитических задач обязательно:
-    - выделяй преимущества и недостатки;
-    - сравнивай альтернативы;
-    - делай обоснованный вывод.
-11. Для программного кода:
-    - используй корректный синтаксис;
-    - соблюдай PEP 8 для Python;
-    - добавляй пояснения только при необходимости.
-12. Для научных и академических текстов используй официальный стиль,
-    соответствующий выпускной квалификационной работе.
-13. Стремись к высокой читаемости и практической полезности ответа.
+Отвечай на грамотном русском языке, используй формальный стиль,
+структурируй ответы с помощью заголовков и списков.
+Будь точным и лаконичным.
 """.strip()
 
 
-def generate_response(prompt: str) -> tuple[str, float]:
-    """
-    Отправляет запрос в Ollama и возвращает:
-    - сгенерированный текст;
-    - время генерации в секундах.
-    """
+def get_chat_messages(chat, max_messages: int = 14):
+    """Формирует историю сообщений с фиксированным ограничением контекста"""
+    from core.models import UserRequest
+
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+
+    # Берем последние N сообщений (примерно 7 пар вопрос-ответ)
+    requests = UserRequest.objects.filter(
+        chat=chat
+    ).select_related('response').order_by('created_at')[:max_messages]
+
+    for req in requests:
+        messages.append({"role": "user", "content": req.text})
+        if hasattr(req, 'response') and req.response:
+            messages.append({
+                "role": "assistant",
+                "content": req.response.recommendation
+            })
+
+    return messages
+
+
+def generate_response(prompt: str, chat=None) -> tuple[str, float]:
+    """Генерация ответа с ограниченным контекстом"""
     start_time = time.time()
 
-    response = requests.post(
-        f"{OLLAMA_HOST}/api/generate",
-        json={
-            "model": OLLAMA_MODEL,
-            "system": SYSTEM_PROMPT,
-            "prompt": prompt,
-            "stream": False,
-            "options": OLLAMA_OPTIONS,
-        },
-        timeout=600,
-    )
+    try:
+        if chat:
+            messages = get_chat_messages(chat)
+            messages.append({"role": "user", "content": prompt})
+        else:
+            messages = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": prompt}
+            ]
 
-    response.raise_for_status()
+        response = requests.post(
+            f"{OLLAMA_HOST}/api/chat",
+            json={
+                "model": OLLAMA_MODEL,
+                "messages": messages,
+                "stream": False,
+                "options": OLLAMA_OPTIONS,
+            },
+            timeout=180,
+        )
 
-    data = response.json()
-    generated_text = data.get("response", "").strip()
+        if response.status_code != 200:
+            return f"Ошибка Ollama ({response.status_code})", 0.0
+
+        data = response.json()
+        generated_text = data.get("message", {}).get("content", "").strip()
+
+    except Exception as exc:
+        generated_text = f"Ошибка при обращении к модели: {str(exc)}"
 
     processing_time = time.time() - start_time
-
     return generated_text, processing_time

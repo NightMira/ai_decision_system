@@ -4,74 +4,22 @@ from django.contrib.auth.decorators import login_required
 
 from .models import (
     Chat,
-    Profile, 
-    Response, 
-    UserRequest, 
-    UserSettings
+    Profile,
+    Response,
+    UserRequest,
+    UserSettings,
 )
-
-from .services.ai_service import generate_response
+from .services.ai_service import generate_response, OLLAMA_MODEL
 from .forms import (
     RegisterForm,
     ProfileSetupForm,
     UserSettingsForm,
 )
 
-def register_view(request):
-    if request.user.is_authenticated:
-        return redirect("chat_list")
-
-    if request.method == "POST":
-        form = RegisterForm(request.POST)
-        if form.is_valid():
-            user = form.save()
-
-            Profile.objects.get_or_create(
-                user=user,
-                defaults={
-                    "email": user.email,
-                },
-            )
-
-            UserSettings.objects.get_or_create(
-                user=user,
-            )
-
-            login(request, user)
-            return redirect("profile_setup")
-    else:
-        form = RegisterForm()
-
-    return render(
-        request,
-        "registration/register.html",
-        {
-            "form": form,
-        },
-    )
-
-@login_required
-def update_settings_view(request):
-    settings_obj, _ = UserSettings.objects.get_or_create(
-        user=request.user,
-    )
-
-    if request.method == "POST":
-        theme = request.POST.get("theme")
-        language = request.POST.get("language")
-
-        if theme in {"system", "light", "dark"}:
-            settings_obj.theme = theme
-
-        if language in {"ru", "en"}:
-            settings_obj.language = language
-
-        settings_obj.save()
-
-    return redirect(request.META.get("HTTP_REFERER", "chat_list"))
 
 @login_required
 def chat_view(request):
+    """Основное представление чата с поддержкой контекстной памяти (Этап 8)"""
     user = request.user
     answer = None
     elapsed = None
@@ -82,22 +30,18 @@ def chat_view(request):
     chat = None
 
     if chat_id:
-        chat = get_object_or_404(
-            Chat,
-            id=chat_id,
-            user=user,
-        )
+        chat = get_object_or_404(Chat, id=chat_id, user=user)
 
-    # Обработка нового запроса
+    # Обработка нового сообщения
     if request.method == "POST":
         prompt = request.POST.get("prompt", "").strip()
 
         if prompt:
-            # Создание нового чата при первом сообщении
-            if chat is None:
+            # Создаём новый чат, если пользователь начал без выбора
+            if not chat:
                 chat = Chat.objects.create(
                     user=user,
-                    title=prompt[:50],
+                    title=prompt[:60] + ("..." if len(prompt) > 60 else "")
                 )
 
             # Сохраняем запрос пользователя
@@ -109,110 +53,125 @@ def chat_view(request):
             )
 
             try:
-                # Генерация ответа модели
-                answer, elapsed = generate_response(prompt)
+                # Генерация ответа с полным контекстом диалога
+                answer, elapsed = generate_response(prompt, chat=chat)
 
-                # Сохраняем ответ
+                # Сохраняем ответ модели
                 Response.objects.create(
                     request=user_request,
                     recommendation=answer,
                     processing_time=elapsed,
+                    model_name=OLLAMA_MODEL,
                 )
 
-                # Обновляем статус запроса
+                # Обновляем статус
                 user_request.status = "COMPLETED"
-                user_request.save(
-                    update_fields=[
-                        "status",
-                        "updated_at",
-                    ]
-                )
+                user_request.save(update_fields=["status", "updated_at"])
 
-                # Обновляем время последней активности чата
+                # Обновляем время активности чата
                 chat.save()
 
             except Exception as exc:
-                answer = f"Ошибка генерации: {exc}"
-
-                # Фиксируем ошибку
+                answer = f"Ошибка генерации ответа: {exc}"
                 user_request.status = "ERROR"
-                user_request.save(
-                    update_fields=[
-                        "status",
-                        "updated_at",
-                    ]
-                )
+                user_request.save(update_fields=["status", "updated_at"])
 
-    # Получаем список чатов текущего пользователя
-    chats = Chat.objects.filter(
-        user=user
-    ).order_by("-updated_at")
+    # Список всех чатов пользователя для боковой панели
+    chats = Chat.objects.filter(user=user).order_by("-updated_at")
 
-    # Формируем историю сообщений
+    # Формируем историю сообщений для отображения в шаблоне
     messages = []
-
     if chat:
-        requests = (
-            UserRequest.objects.filter(chat=chat)
-            .select_related("response")
-            .order_by("created_at")
-        )
+        requests_qs = UserRequest.objects.filter(
+            chat=chat
+        ).select_related("response").order_by("created_at")
 
-        for req in requests:
+        for req in requests_qs:
             # Сообщение пользователя
-            messages.append(
-                {
-                    "role": "user",
-                    "content": req.text,
-                    "created_at": req.created_at,
-                }
-            )
-
+            messages.append({
+                "role": "user",
+                "content": req.text,
+                "created_at": req.created_at,
+            })
             # Ответ модели
-            if hasattr(req, "response"):
-                messages.append(
-                    {
-                        "role": "assistant",
-                        "content": req.response.recommendation,
-                        "created_at": req.response.created_at,
-                        "elapsed": req.response.processing_time,
-                    }
-                )
+            if hasattr(req, "response") and req.response:
+                messages.append({
+                    "role": "assistant",
+                    "content": req.response.recommendation,
+                    "created_at": req.response.created_at,
+                    "elapsed": req.response.processing_time,
+                })
 
-    # Отображаем интерфейс чата
     return render(
         request,
         "chat.html",
         {
-            "prompt": prompt,
-            "answer": answer,
-            "elapsed": elapsed,
             "chat": chat,
             "chats": chats,
             "messages": messages,
-        },
+            "prompt": prompt,
+            "answer": answer,
+            "elapsed": elapsed,
+        }
     )
+
+
+@login_required
+def update_settings_view(request):
+    """Обновление настроек пользователя (тема, язык)"""
+    settings_obj, _ = UserSettings.objects.get_or_create(user=request.user)
+
+    if request.method == "POST":
+        theme = request.POST.get("theme")
+        language = request.POST.get("language")
+
+        if theme in {"system", "light", "dark"}:
+            settings_obj.theme = theme
+        if language in {"ru", "en"}:
+            settings_obj.language = language
+
+        settings_obj.save()
+
+    return redirect(request.META.get("HTTP_REFERER", "chat_list"))
+
+
+def register_view(request):
+    """Регистрация пользователя"""
+    if request.user.is_authenticated:
+        return redirect("chat_list")
+
+    if request.method == "POST":
+        form = RegisterForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+
+            Profile.objects.get_or_create(
+                user=user,
+                defaults={"email": user.email}
+            )
+            UserSettings.objects.get_or_create(user=user)
+
+            login(request, user)
+            return redirect("profile_setup")
+    else:
+        form = RegisterForm()
+
+    return render(request, "registration/register.html", {"form": form})
+
 
 @login_required
 def profile_setup_view(request):
+    """Заполнение профиля после регистрации"""
     profile, _ = Profile.objects.get_or_create(
         user=request.user,
-        defaults={
-            "email": request.user.email,
-        },
+        defaults={"email": request.user.email}
     )
 
-    # Пользователь решил пропустить заполнение профиля
     if request.method == "POST" and "skip" in request.POST:
         return redirect("chat_list")
 
     if request.method == "POST":
-        form = ProfileSetupForm(
-            request.POST,
-            request.FILES,
-            instance=profile,
-        )
-
+        form = ProfileSetupForm(request.POST, request.FILES, instance=profile)
         if form.is_valid():
             profile = form.save()
 
@@ -224,32 +183,22 @@ def profile_setup_view(request):
     else:
         form = ProfileSetupForm(instance=profile)
 
-    return render(
-        request,
-        "profile_setup.html",
-        {
-            "form": form,
-        },
-    )
+    return render(request, "profile_setup.html", {"form": form})
+
 
 @login_required
 def profile_view(request):
+    """Просмотр профиля"""
     profile, _ = Profile.objects.get_or_create(
         user=request.user,
-        defaults={
-            "email": request.user.email,
-        },
+        defaults={"email": request.user.email}
     )
 
-    return render(
-        request,
-        "profile.html",
-        {
-            "profile": profile,
-        },
-    )
+    return render(request, "profile.html", {"profile": profile})
+
 
 @login_required
 def logout_view(request):
+    """Выход из аккаунта"""
     logout(request)
     return redirect("login")
