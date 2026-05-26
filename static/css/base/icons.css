@@ -1,0 +1,24 @@
+.icon-link {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.icon-link:hover {
+    background: rgba(138, 43, 226, 0.10);
+    color: var(--text-primary);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.icon-link svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+}

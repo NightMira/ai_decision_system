@@ -1,0 +1,17 @@
+/* Скрытое состояние */
+.layout.sidebar-collapsed .sidebar {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+    border-right: none;
+}
+
+.layout.sidebar-collapsed .bubble {
+    display: flex;
+}
+
+@media (max-width: 768px) {
+    .layout.sidebar-open .sidebar {
+        left: 0;
+    }
+}

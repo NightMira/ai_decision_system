@@ -1,0 +1,31 @@
+@import url('sidebar.css');
+
+@import url('main/chat.css');
+@import url('main/messages.css');
+@import url('main/input.css');
+@import url('main/elements.css');
+
+.layout {
+    display: flex;
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg-primary);
+}
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+        min-height: -webkit-fill-available;
+    }
+    
+    .messages {
+        padding-top: calc(70px + var(--safe-top));
+        padding-bottom: calc(20px + var(--safe-bottom));
+    }
+    
+    .chat-input-area {
+        padding-bottom: calc(20px + var(--safe-bottom));
+    }
+}

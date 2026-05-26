@@ -1,0 +1,87 @@
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: rgba(17, 17, 26, 0.88);
+    --bg-tertiary: rgba(26, 26, 46, 0.92);
+
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b8;
+
+    --accent: #8a2be2;
+    --accent-hover: #9d4dff;
+    --accent-glow: rgba(138, 43, 226, 0.45);
+
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+
+    --transition: all 0.25s ease;
+
+    /* Для Safari */
+    --safe-top: env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    display: block;
+    min-height: -webkit-fill-available;
+    overscroll-behavior: none;
+    /* min-height: 100%; */
+    width: 100%;
+    /* overflow-x: hidden; */
+}
+
+body {
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(138, 43, 226, 0.10), transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(0, 123, 255, 0.08), transparent 35%),
+        linear-gradient(180deg, #0a0a0f, #050507);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+body.theme-light {
+    background: #f5f7fb;
+    color: #111827;
+}
+
+body.theme-dark,
+body.theme-system {
+    color-scheme: dark;
+}
+
+.app-shell {
+    min-height: 100dvh;
+}
+
+/* Фикс для Dynamic Island и status bar */
+#app-shell, .app-shell {
+    background: var(--bg-primary);
+    padding-top: var(--safe-top);
+}
+
+@media (max-width: 768px) {
+    body {
+        overflow: auto;
+    }
+}

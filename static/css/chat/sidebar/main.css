@@ -1,0 +1,113 @@
+.bubble {
+    position: fixed;
+    left: 20px;
+    top: 20px;
+    display: none;
+    flex-direction: row;
+    gap: 10px;
+    z-index: 200;
+    background: var(--bg-secondary);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+}
+
+.bubble.show {
+    display: flex;
+    animation: bubblePop 0.4s ease forwards;
+}
+
+@keyframes bubblePop {
+    from { opacity: 0; transform: scale(0.75) translateY(-15px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.sidebar {
+    width: 280px;
+    min-height: 100dvh;
+    padding: 16px;
+    background: var(--bg-secondary);
+    backdrop-filter: blur(24px);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sidebar-title {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.sidebar-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.new-chat-btn {
+    width: 100%;
+    display: block;
+    padding: 14px 18px;
+    border: 1px solid rgba(138, 43, 226, 0.35);
+    border-radius: var(--radius-md);
+    background: rgba(138, 43, 226, 0.12);
+    color: #ffffff;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.new-chat-btn:hover {
+    background: rgba(138, 43, 226, 0.22);
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        width: 100%;
+        min-height: 100dvh;
+        z-index: 400;
+        transition: left 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        background: var(--bg-primary);
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* Bubble на мобильных — разделён по углам */
+    .bubble {
+        display: flex;
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        bottom: auto;
+        background: rgba(17, 17, 26, 0);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255,255,255,0.1);
+        z-index: 350;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 12px;
+    }
+
+    /* Скрываем поиск в bubble на мобильных */
+    .bubble #search-global {
+        display: none;
+    }
+}

@@ -4,39 +4,20 @@
 
 {% block content %}
 <div class="layout">
-	<aside class="bubble" style="display: none;">
-		<div class="icon-link">
-			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512">
-				<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M80 160h352M80 256h352M80 352h352"/>
-			</svg>
-		</div>
-		<div class="icon-link">
-			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512">
-				<path fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32" d="M221.09 64a157.09 157.09 0 1 0 157.09 157.09A157.1 157.1 0 0 0 221.09 64Z"/>
-				<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M338.29 338.29L448 448"/>
-			</svg>
-		</div>
-		<div class="icon-link">
-			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512">
-				<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M384 224v184a40 40 0 0 1-40 40H104a40 40 0 0 1-40-40V168a40 40 0 0 1 40-40h167.48"/>
-				<path fill="currentColor" d="M459.94 53.25a16.06 16.06 0 0 0-23.22-.56L424.35 65a8 8 0 0 0 0 11.31l11.34 11.32a8 8 0 0 0 11.34 0l12.06-12c6.1-6.09 6.67-16.01.85-22.38M399.34 90L218.82 270.2a9 9 0 0 0-2.31 3.93L208.16 299a3.91 3.91 0 0 0 4.86 4.86l24.85-8.35a9 9 0 0 0 3.93-2.31L422 112.66a9 9 0 0 0 0-12.66l-9.95-10a9 9 0 0 0-12.71 0"/>
-			</svg>
-		</div>
-			
-	</aside>
 	<aside class="sidebar" id="sidebar">
 		<div class="sidebar-header">
-			<h1>AI DSS</h1>
+			<h1 class="sidebar-title">MirGame AI DSS</h1>
+			<div class="sidebar-action">
+				<button 
+				class="icon-link" 
+				id="search-global" 
+				title="Поиск по всем сообщениям">
 
-			<div class="sidebar-header-actions">
-				<a href="/" class="new-chat-btn">
-					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512">
-						<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M384 224v184a40 40 0 0 1-40 40H104a40 40 0 0 1-40-40V168a40 40 0 0 1 40-40h167.48"/>
-						<path fill="currentColor" d="M459.94 53.25a16.06 16.06 0 0 0-23.22-.56L424.35 65a8 8 0 0 0 0 11.31l11.34 11.32a8 8 0 0 0 11.34 0l12.06-12c6.1-6.09 6.67-16.01.85-22.38M399.34 90L218.82 270.2a9 9 0 0 0-2.31 3.93L208.16 299a3.91 3.91 0 0 0 4.86 4.86l24.85-8.35a9 9 0 0 0 3.93-2.31L422 112.66a9 9 0 0 0 0-12.66l-9.95-10a9 9 0 0 0-12.71 0"/>
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+						<circle cx="11" cy="11" r="8"></circle>
+						<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
 					</svg>
-					Новый чат
-				</a>
-
+				</button>
 				<button
 					type="button"
 					class="icon-link"
@@ -50,19 +31,21 @@
 				</button>
 			</div>
 		</div>
+		<a href="/" class="new-chat-btn">
+			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512">
+				<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M384 224v184a40 40 0 0 1-40 40H104a40 40 0 0 1-40-40V168a40 40 0 0 1 40-40h167.48"/>
+				<path fill="currentColor" d="M459.94 53.25a16.06 16.06 0 0 0-23.22-.56L424.35 65a8 8 0 0 0 0 11.31l11.34 11.32a8 8 0 0 0 11.34 0l12.06-12c6.1-6.09 6.67-16.01.85-22.38M399.34 90L218.82 270.2a9 9 0 0 0-2.31 3.93L208.16 299a3.91 3.91 0 0 0 4.86 4.86l24.85-8.35a9 9 0 0 0 3.93-2.31L422 112.66a9 9 0 0 0 0-12.66l-9.95-10a9 9 0 0 0-12.71 0"/>
+			</svg>
+			Новый чат
+		</a>
 
 		<nav class="chat-list">
 			{% for item in chats %}
-				<a
-					href="/?chat={{ item.id }}"
-					class="chat-item {% if chat and chat.id == item.id %}active{% endif %}"
-				>
+				<a href="/?chat={{ item.id }}" class="chat-item {% if chat and chat.id == item.id %}active{% endif %}">
 					{{ item.title }}
 				</a>
 			{% empty %}
-				<div class="chat-item active">
-					Диалогов пока нет
-				</div>
+				<div class="chat-item">Диалогов пока нет</div>
 			{% endfor %}
 		</nav>
 		<div class="sidebar-profile">
@@ -92,70 +75,114 @@
 			</a>
 		</div>
 	</aside>
+	<!-- Bubble (горизонтальный) -->
+	<aside class="bubble" id="bubble">
+		<button class="icon-link" id="expand-sidebar" title="Развернуть меню">
+			<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+				<path d="M15 18l-6-6 6-6"/>
+			</svg>
+		</button>
+		
+		<button class="icon-link" id="search-global" title="Поиск по всем сообщениям">
+			<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+				<circle cx="11" cy="11" r="8"></circle>
+				<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+			</svg>
+		</button>
+		
+		<a href="/" class="icon-link" title="Новый чат">
+			<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+				<line x1="12" y1="5" x2="12" y2="19"></line>
+				<line x1="5" y1="12" x2="19" y2="12"></line>
+			</svg>
+		</a>
+	</aside>
 
 	<main class="chat-main">
-		<header class="chat-header">
-			<h2>AI Decision Support System</h2>
-			<p>Локальная LLM на базе Qwen + Ollama</p>
-		</header>
 
-		<section class="messages">
-			{% if messages %}
-				{% for message in messages %}
-					<div class="message {% if message.role == 'user' %}user-message{% else %}assistant-message{% endif %}">
-						<div class="message-role">
-							{% if message.role == 'user' %}
-								Вы
-							{% else %}
-								AI
-							{% endif %}
-						</div>
-
-						<div class="message-content">
-							{{ message.content|linebreaksbr }}
-						</div>
-
-						{% if message.elapsed %}
-							<div class="message-meta">
-								Время генерации:
-								{{ message.elapsed|floatformat:2 }} сек.
-							</div>
-						{% endif %}
+	<!-- ==================== MESSAGES AREA ==================== -->
+	<section class="messages" id="messages">
+		{% if messages %}
+			{% for message in messages %}
+				<div class="message {% if message.role == 'user' %}user-message{% else %}assistant-message{% endif %}" data-role="{{ message.role }}">
+					<div class="message-role">
+						{% if message.role == 'user' %}Вы{% else %}AI{% endif %}
 					</div>
-				{% endfor %}
-			{% else %}
-				<div class="empty-state">
-					<h3>Добро пожаловать в AI Decision Support System</h3>
-					<p>
-						Введите запрос для получения интеллектуальной рекомендации.
-					</p>
+					
+					<div class="message-content">
+						{{ message.content|linebreaksbr }}
+					</div>
+					
+					{% if message.elapsed %}
+						<div class="message-meta">
+							{{ message.elapsed|floatformat:2 }} сек.
+						</div>
+					{% endif %}
+
+					{% if message.role == 'assistant' %}
+						<div class="message-actions">
+							<button class="icon-link copy-btn" title="Копировать">
+								<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+									<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+									<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+								</svg>
+							</button>
+						</div>
+					{% endif %}
 				</div>
+			{% endfor %}
+		{% else %}
+			<div class="empty-state">
+				<h3>Добро пожаловать в AI Decision Support System</h3>
+				<p>Введите запрос для получения интеллектуальной рекомендации.</p>
+			</div>
+		{% endif %}
+
+		<!-- Индикатор генерации -->
+		<div id="typing-indicator" class="message assistant-message" style="display: none;">
+			<div class="message-role">AI</div>
+			<div class="typing-content">
+				<span class="typing-dots">Думает</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- ==================== INPUT AREA ==================== -->
+	<footer class="chat-input-area">
+		<form method="post" class="chat-form" id="chat-form">
+			{% csrf_token %}
+			{% if chat %}
+				<input type="hidden" name="chat_id" value="{{ chat.id }}">
 			{% endif %}
-		</section>
 
-		<footer class="chat-input-area">
-			<form method="post" class="chat-form">
-				{% csrf_token %}
+			<div class="input-container">
+				<textarea
+					name="prompt"
+					id="prompt-input"
+					rows="1"
+					placeholder="Введите ваш запрос..."
+					required
+				></textarea>
 
-				{% if chat %}
-					<input type="hidden" name="chat_id" value="{{ chat.id }}">
-				{% endif %}
+				<div class="input-action">
+					<!-- Кнопка прикрепления файла -->
+					<button type="button" class="attach-btn icon-link" id="attach-file" title="Прикрепить файл">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+						</svg>
+					</button>
 
-				<div class="input-container">
-					<textarea
-						name="prompt"
-						id="prompt-input"
-						rows="1"
-						placeholder="Введите ваш запрос..."
-						required
-					></textarea>
-
-					<button type="submit" id="send-button">
-						Отправить
+					<!-- Кнопка отправки -->
+					<button type="submit" class="send-btn icon-link" id="send-button">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+							<line x1="22" y1="2" x2="11" y2="13"></line>
+							<polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+						</svg>
 					</button>
 				</div>
-			</form>
-		</footer>
+			</div>
+		</form>
+	</footer>
 	</main>
 </div>
 {% endblock %}

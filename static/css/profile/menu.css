@@ -1,0 +1,44 @@
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.profile-detail {
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.profile-detail-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+}
+
+.profile-detail-value {
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.profile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-menu .primary-btn,
+.profile-menu .secondary-btn,
+.profile-menu .logout-btn {
+    width: 100%;
+    text-align: center;
+}
+
+.profile-menu form {
+    margin: 0;
+}
