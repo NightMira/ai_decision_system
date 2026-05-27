@@ -35,7 +35,7 @@ class RegisterForm(UserCreationForm):
                 "placeholder": placeholders.get(field_name, field.label),
             })
 
-class ProfileSetupForm(forms.ModelForm):
+class ProfileEditForm(forms.ModelForm):
     class Meta:
         model = Profile
         fields = [
