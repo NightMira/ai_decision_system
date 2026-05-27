@@ -23,6 +23,7 @@ staticfiles/
 Thumbs.db
 
 # Logs
+logs/
 *.log
 
 # Test and coverage

@@ -12,7 +12,7 @@ from .models import (
 from .services.ai_service import generate_response, OLLAMA_MODEL
 from .forms import (
     RegisterForm,
-    ProfileSetupForm,
+    ProfileEditForm,
     UserSettingsForm,
 )
 
@@ -152,26 +152,23 @@ def register_view(request):
             UserSettings.objects.get_or_create(user=user)
 
             login(request, user)
-            return redirect("profile_setup")
+            return redirect("chat_list")
     else:
         form = RegisterForm()
 
-    return render(request, "registration/register.html", {"form": form})
+    return render(request, "auth/register.html", {"form": form})
 
 
 @login_required
-def profile_setup_view(request):
-    """Заполнение профиля после регистрации"""
+def profile_edit_view(request):
+    """Редактирование профиля"""
     profile, _ = Profile.objects.get_or_create(
         user=request.user,
         defaults={"email": request.user.email}
     )
 
-    if request.method == "POST" and "skip" in request.POST:
-        return redirect("chat_list")
-
     if request.method == "POST":
-        form = ProfileSetupForm(request.POST, request.FILES, instance=profile)
+        form = ProfileEditForm(request.POST, request.FILES, instance=profile)
         if form.is_valid():
             profile = form.save()
 
@@ -181,9 +178,9 @@ def profile_setup_view(request):
 
             return redirect("chat_list")
     else:
-        form = ProfileSetupForm(instance=profile)
+        form = ProfileEditForm(instance=profile)
 
-    return render(request, "profile_setup.html", {"form": form})
+    return render(request, "auth/profile_edit.html", {"form": form})
 
 
 @login_required

@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			if(isMobile()) {
 				layout.classList.add("sidebar-open");
 			} else {
-				layout.classList.add("sidebar-collapsed");
+				layout.classList.remove("sidebar-collapsed");
 			}
 		}
 
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			if(isMobile()) {
 				layout.classList.remove("sidebar-open");
 			} else {
-				layout.classList.remove("sidebar-collapsed");
+				layout.classList.add("sidebar-collapsed");
 			}
 		}
 

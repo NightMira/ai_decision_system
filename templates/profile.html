@@ -1,69 +1,75 @@
 {% extends "base.html" %}
 
-{% block title %}Профиль пользователя{% endblock %}
+{% block title %}Профиль — {{ user.username }}{% endblock %}
 
 {% block content %}
 <div class="profile-page">
     <div class="profile-card">
 
+        <!-- Верхняя навигация -->
+        <div class="profile-header-actions">
+            <a href="{% url 'chat_list' %}" class="icon-link" title="Вернуться в чат">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+            </a>
+        </div>
+
         <div class="profile-card-header">
             {% if user.profile.avatar %}
-                <img
-                    src="{{ user.profile.avatar.url }}"
-                    alt="Аватар"
-                    class="profile-card-avatar"
-                >
+                <img src="{{ user.profile.avatar.url }}" alt="Аватар" class="profile-card-avatar">
             {% else %}
-                <img
-                    src="https://ui-avatars.com/api/?name={{ user.username }}"
-                    alt="Аватар"
-                    class="profile-card-avatar"
-                >
+                <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=8a2be2&color=fff" 
+                     alt="Аватар" class="profile-card-avatar">
             {% endif %}
 
             <div class="profile-card-user">
-                <h1 class="profile-card-name">
-                    {{ user.profile.full_name|default:user.username }}
-                </h1>
-                <div class="profile-card-username">
-                    @{{ user.username }}
-                </div>
+                <h1 class="profile-card-name">{{ user.profile.full_name|default:user.username }}</h1>
+                <div class="profile-card-username">@{{ user.username }}</div>
+                {% if user.email %}
+                    <div class="profile-card-email">{{ user.email }}</div>
+                {% endif %}
             </div>
         </div>
 
         <div class="profile-details">
             <div class="profile-detail">
-                <span class="profile-detail-label">Email</span>
-                <span class="profile-detail-value">
-                    {{ user.profile.email|default:user.email|default:"Не указан" }}
-                </span>
+                <span class="profile-detail-label">Дата регистрации</span>
+                <span class="profile-detail-value">{{ user.date_joined|date:"d.m.Y" }}</span>
             </div>
-
             <div class="profile-detail">
                 <span class="profile-detail-label">Подписка</span>
-                <span class="profile-detail-value">
-                    Бесплатный тариф до 31.12.2026
-                </span>
+                <span class="profile-detail-value">Бесплатный тариф</span>
+            </div>
+            <div class="profile-detail">
+                <span class="profile-detail-label">Чатов создано</span>
+                <span class="profile-detail-value">{{ user.chats.count }}</span>
             </div>
         </div>
 
         <div class="profile-menu">
-            <a href="{% url 'profile_setup' %}" class="primary-btn">
-                Редактировать профиль
+            <a href="{% url 'profile_edit' %}" class="primary-btn">
+                ✏️ Редактировать профиль
             </a>
-
+            
             <a href="#" class="secondary-btn">
-                Настройки сервиса
+                ℹ️ Сведения
             </a>
-
+            
             <a href="#" class="secondary-btn">
-                Сведения
+                ❓ Помощь
             </a>
 
+            <a href="{% url 'update_settings' %}" class="secondary-btn">
+                ⚙️ Настройки
+            </a>
+
+            <!-- Выход -->
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
                 <button type="submit" class="secondary-btn logout-btn">
-                    Выход
+                    ⬅️ Выйти из аккаунта
                 </button>
             </form>
         </div>

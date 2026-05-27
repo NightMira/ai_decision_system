@@ -5,9 +5,9 @@
     width: 100%;
 
     flex-shrink: 0;
-    border-top: 1px solid var(--border);
-    background: rgba(10, 10, 15, 0.92);
-    backdrop-filter: blur(20px);
+    /* border-top: 1px solid var(--border); */
+    /* background: rgba(10, 10, 15, 0.92); */
+    /* backdrop-filter: blur(20px); */
 }
 
 .chat-form {

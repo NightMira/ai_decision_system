@@ -4,7 +4,7 @@ from django.urls import path
 from .views import (
 	chat_view,
 	logout_view,
-	profile_setup_view,
+	profile_edit_view,
 	profile_view,
 	register_view,
 	update_settings_view,
@@ -25,18 +25,18 @@ urlpatterns = [
 		name="profile",
 	),
     
-	# Заполнение профиля после регистрации
+	# Редактирование профиля
 	path(
-		"profile/setup/",
-		profile_setup_view,
-		name="profile_setup",
+		"profile/edit/",
+		profile_edit_view,
+		name="profile_edit",
 	),
     
 	# Вход
 	path(
 		"login/",
 		LoginView.as_view(
-			template_name="registration/login.html",
+			template_name="auth/login.html",
 		),
 		name="login",
 	),

@@ -1,5 +1,8 @@
 .primary-btn,
 .secondary-btn {
+    width: 100%;
+    /* max-width: 240px; */
+    text-align: center;
     padding: 14px 28px;
     border: none;
     border-radius: 999px;
