@@ -230,6 +230,28 @@ class Response(models.Model):
     def __str__(self):
         return f"Ответ на запрос #{self.request_id}"
 
+class Feedback(models.Model):
+    TYPE_CHOICES = [
+        ('bug', 'Ошибка'),
+        ('feature', 'Предложение'),
+        ('question', 'Вопрос'),
+        ('other', 'Другое'),
+    ]
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='feedbacks')
+    subject = models.CharField("Тема", max_length=255)
+    message = models.TextField("Сообщение")
+    feedback_type = models.CharField("Тип", max_length=20, choices=TYPE_CHOICES, default='bug')
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_processed = models.BooleanField("Обработано", default=False)
+
+    class Meta:
+        verbose_name = "Обратная связь"
+        verbose_name_plural = "Обратная связь"
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"#{self.id} {self.subject[:50]}"
 
 class Log(models.Model):
     LEVEL_CHOICES = [

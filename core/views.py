@@ -11,6 +11,7 @@ from .models import (
 )
 from .services.ai_service import generate_response, OLLAMA_MODEL
 from .forms import (
+    FeedbackForm,
     RegisterForm,
     ProfileEditForm,
     UserSettingsForm,
@@ -193,6 +194,24 @@ def profile_view(request):
 
     return render(request, "profile.html", {"profile": profile})
 
+@login_required
+def feedback_view(request):
+    if request.method == "POST":
+        form = FeedbackForm(request.POST)
+        if form.is_valid():
+            feedback = form.save(commit=False)
+            feedback.user = request.user
+            feedback.save()
+            # Можно добавить сообщение об успехе
+            messages.success(request, "Спасибо! Ваше сообщение отправлено.")
+            return redirect("profile")
+    else:
+        form = FeedbackForm()
+
+    return render(request, "feedback.html", {
+        "form": form,
+        "title": "Обратная связь"
+    })
 
 @login_required
 def logout_view(request):

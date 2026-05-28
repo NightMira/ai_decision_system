@@ -3,6 +3,7 @@ from django.urls import path
 
 from .views import (
 	chat_view,
+	feedback_view,
 	logout_view,
 	profile_edit_view,
 	profile_view,
@@ -31,6 +32,8 @@ urlpatterns = [
 		profile_edit_view,
 		name="profile_edit",
 	),
+    
+	path("feedback/", feedback_view, name="feedback"),
     
 	# Вход
 	path(

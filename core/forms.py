@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import get_user_model
 
-from .models import Profile, UserSettings
+from .models import Profile, UserSettings, Feedback
 
 User = get_user_model()
 
@@ -79,3 +79,17 @@ class UserSettingsForm(forms.ModelForm):
             "theme",
             "language",
         ]
+
+class FeedbackForm(forms.ModelForm):
+    class Meta:
+        model = Feedback
+        fields = ['feedback_type', 'subject', 'message']
+        widgets = {
+            'subject': forms.TextInput(attrs={
+                'placeholder': 'Кратко опишите проблему или предложение'
+            }),
+            'message': forms.Textarea(attrs={
+                'rows': 6,
+                'placeholder': 'Подробно опишите вашу ситуацию...'
+            }),
+        }

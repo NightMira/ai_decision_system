@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Обратная связь — MirGame AI DSS{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-card">
+
+        <!-- Верхняя навигация -->
+        <div class="profile-header-actions">
+            <a href="{% url 'profile' %}" class="icon-link" title="Назад в профиль">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </a>
+        </div>
+
+        <h1>Обратная связь</h1>
+        <p class="feedback-subtitle">Помогите нам сделать проект лучше</p>
+
+        <form method="post" class="feedback-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Тип обращения</label>
+                {{ form.feedback_type }}
+            </div>
+
+            <div class="form-group">
+                <label>Тема</label>
+                {{ form.subject }}
+            </div>
+
+            <div class="form-group">
+                <label>Ваше сообщение</label>
+                {{ form.message }}
+            </div>
+
+            <div class="profile-actions">
+                <button type="submit" class="primary-btn">
+                    📤 Отправить сообщение
+                </button>
+                <a href="{% url 'profile' %}" class="secondary-btn">
+                    Отмена
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

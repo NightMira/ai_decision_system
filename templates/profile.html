@@ -53,19 +53,22 @@
                 ✏️ Редактировать профиль
             </a>
             
-            <a href="#" class="secondary-btn">
+            <a href="{% url 'about' %}" class="secondary-btn">
                 ℹ️ Сведения
             </a>
             
-            <a href="#" class="secondary-btn">
+            <a href="{% url 'help' %}" class="secondary-btn">
                 ❓ Помощь
+            </a>
+
+            <a href="{% url 'feedback' %}" class="secondary-btn">
+                💬 Обратная связь
             </a>
 
             <a href="{% url 'update_settings' %}" class="secondary-btn">
                 ⚙️ Настройки
             </a>
 
-            <!-- Выход -->
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
                 <button type="submit" class="secondary-btn logout-btn">
