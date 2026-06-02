@@ -1,25 +1,37 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" 
-        content="width=device-width, 
-        initial-scale=1.0, 
-        maximum-scale=1.0, 
-        user-scalable=no, 
-        viewport-fit=cover"
-    >
-    <title>{% block title %}AI Decision Support System{% endblock %}</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" 
+            content="width=device-width, 
+            initial-scale=1.0, 
+            maximum-scale=1.0, 
+            user-scalable=no, 
+            viewport-fit=cover"
+        >
+        <title>{% block title %}AI Decision Support System{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-    <div class="app-shell">
-        {% block content %}{% endblock %}
-    </div>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+    <body>
+        <div class="app-shell">
+            {% block content %}{% endblock %}
+        </div>
 
-    <script src="{% static 'js/theme.js' %}"></script>
-    <script src="{% static 'js/app.js' %}"></script>
-</body>
+        <script src="{% static 'js/theme.js' %}"></script>
+        <!-- Highlight.js для подсветки кода -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+
+        <!-- KaTeX для математики -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+        <!-- Markdown -->
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+        
+        <script src="{% static 'js/app.js' %}"></script>
+    </body>
 </html>

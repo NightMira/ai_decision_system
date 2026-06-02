@@ -26,6 +26,13 @@ SYSTEM_PROMPT = """
 
 Отвечай на грамотном русском языке, используй формальный стиль,
 структурируй ответы с помощью заголовков и списков.
+При использовании математических формул **обязательно** заключай их в $...$ (для inline) или $$...$$ (для отдельной строки).
+
+Примеры правильного формата:
+- Сила тяжести: $ F = G \\frac{m_1 m_2}{r^2} $
+- Энергия: $$ E = mc^2 $$
+
+Не используй квадратные скобки [] для формул.
 Будь точным и лаконичным.
 """.strip()
 
@@ -53,7 +60,6 @@ def get_chat_messages(chat, max_messages: int = 14):
 
 
 def generate_response(prompt: str, chat=None) -> tuple[str, float]:
-    """Генерация ответа с ограниченным контекстом"""
     start_time = time.time()
 
     try:
@@ -81,10 +87,10 @@ def generate_response(prompt: str, chat=None) -> tuple[str, float]:
             return f"Ошибка Ollama ({response.status_code})", 0.0
 
         data = response.json()
-        generated_text = data.get("message", {}).get("content", "").strip()
+        raw_markdown = data.get("message", {}).get("content", "").strip()
 
     except Exception as exc:
-        generated_text = f"Ошибка при обращении к модели: {str(exc)}"
+        raw_markdown = f"Ошибка при обращении к модели: {str(exc)}"
 
     processing_time = time.time() - start_time
-    return generated_text, processing_time
+    return raw_markdown, processing_time   # ← сохраняем сырой markdown

@@ -98,7 +98,7 @@
 		</a>
 	</aside>
 
-	<main class="chat-main">
+	<main class="chat-main {% if not messages %}empty-chat{% endif %}">
 
 	<!-- ==================== MESSAGES AREA ==================== -->
 	<section class="messages" id="messages">
@@ -109,8 +109,8 @@
 						{% if message.role == 'user' %}Вы{% else %}AI{% endif %}
 					</div>
 					
-					<div class="message-content">
-						{{ message.content|linebreaksbr }}
+					<div class="message-content markdown-body" data-raw="{{ message.content }}">
+						<!-- Будет заполнено через JS -->
 					</div>
 					
 					{% if message.elapsed %}

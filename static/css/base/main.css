@@ -85,3 +85,8 @@ body.theme-system {
         overflow: auto;
     }
 }
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+}

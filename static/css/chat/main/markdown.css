@@ -1,0 +1,144 @@
+/* ==================== MARKDOWN + CODE BLOCKS ==================== */
+
+.message-content.markdown-body {
+    line-height: 1.72;
+    font-size: 1.02rem;
+    color: var(--text-primary);
+}
+
+/* Заголовки */
+.message-content.markdown-body h1,
+.message-content.markdown-body h2,
+.message-content.markdown-body h3,
+.message-content.markdown-body h4 {
+    margin: 1.4em 0 0.7em;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.message-content.markdown-body h1 { font-size: 1.45rem; }
+.message-content.markdown-body h2 { font-size: 1.28rem; }
+.message-content.markdown-body h3 { font-size: 1.12rem; }
+
+/* Списки */
+.message-content.markdown-body ul,
+.message-content.markdown-body ol {
+    margin: 0.8em 0;
+    padding-left: 1.6em;
+}
+
+.message-content.markdown-body li {
+    margin-bottom: 0.35em;
+}
+
+/* Код и блоки кода */
+.message-content.markdown-body code {
+    background: rgba(138, 43, 226, 0.18);
+    color: #e0b0ff;
+    padding: 0.15em 0.35em;
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.93em;
+}
+
+.message-content.markdown-body pre {
+    background: #0a0a12;
+    border: 1px solid rgba(138, 43, 226, 0.25);
+    border-radius: 0;
+    padding: 16px 18px;
+    /* margin: 1.1em 0; */
+    overflow-x: auto;
+    white-space: pre;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(138, 43, 226, 0.4) transparent;
+}
+
+.message-content.markdown-body pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+.message-content.markdown-body pre::-webkit-scrollbar-thumb {
+    background: rgba(138, 43, 226, 0.5);
+    border-radius: 20px;
+}
+
+.message-content.markdown-body pre code {
+    background: transparent;
+    color: #e0e0ff;
+    padding: 0;
+    font-size: 0.92em;
+    line-height: 1.55;
+}
+
+/* Цитаты */
+.message-content.markdown-body blockquote {
+    border-left: 4px solid var(--accent);
+    padding-left: 18px;
+    margin: 1.2em 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Таблицы */
+.message-content.markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2em 0;
+}
+
+.message-content.markdown-body th,
+.message-content.markdown-body td {
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    text-align: left;
+}
+
+.message-content.markdown-body th {
+    background: rgba(138, 43, 226, 0.12);
+    font-weight: 600;
+}
+
+/* ==================== CODE BLOCKS ==================== */
+.code-block {
+    margin: 1.2em 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #0f0f1a;
+    border: 1px solid rgba(138, 43, 226, 0.15);
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(20, 20, 35, 0.98);
+    padding: 8px 16px;
+    border-bottom: 1px solid rgba(138, 43, 226, 0.25);
+}
+
+.code-language {
+    color: #a0a0cc;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.code-copy-btn {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+}
+
+/* Сам блок кода */
+.code-block pre {
+    margin: 0;
+    padding: 16px;
+    background: #0f0f1a;
+    overflow-x: auto;
+}
+
+.code-block code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
