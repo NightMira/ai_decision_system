@@ -8,48 +8,27 @@ from .views import (
 	profile_edit_view,
 	profile_view,
 	register_view,
-	update_settings_view,
+	settings_view,
+    about_view,
+    help_view,
 )
 
 
 urlpatterns = [
-	# Главная страница (чат)
 	path("", chat_view, name="chat_list"),
-
-	# Регистрация
-	path("register/", register_view, name="register"),
-
-	# Профиль пользователя
-	path(
-		"profile/",
-		profile_view,
-		name="profile",
-	),
+    path("register/", register_view, name="register"),
     
-	# Редактирование профиля
-	path(
-		"profile/edit/",
-		profile_edit_view,
-		name="profile_edit",
-	),
+    # Профиль
+    path("profile/", profile_view, name="profile"),
+    path("profile/edit/", profile_edit_view, name="profile_edit"),
     
-	path("feedback/", feedback_view, name="feedback"),
+    # Настройки и информация
+    path("settings/", settings_view, name="settings"),
+    path("about/", about_view, name="about"),
+    path("help/", help_view, name="help"),
+    path("feedback/", feedback_view, name="feedback"),
     
-	# Вход
-	path(
-		"login/",
-		LoginView.as_view(
-			template_name="auth/login.html",
-		),
-		name="login",
-	),
-
-	# Выход
-	path("logout/", logout_view, name="logout"),
-
-	path(
-	"settings/update/",
-	update_settings_view,
-	name="update_settings",
-),
+    # Auth
+    path("login/", LoginView.as_view(template_name="registration/login.html"), name="login"),
+    path("logout/", logout_view, name="logout"),
 ]

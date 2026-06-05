@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Помощь — MirGame AI DSS{% endblock %}
+
+{% block content %}
+<div class="profile-page help-page">
+    <div class="profile-card">
+        <div class="profile-header-actions">
+            <a href="{% url 'profile' %}" class="icon-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </a>
+        </div>
+
+        <h1>Помощь</h1>
+        
+        <a href="{% url 'feedback' %}" class="primary-btn" style="margin: 20px 0; display: inline-block;">
+            ✉️ Задать вопрос / Создать обращение
+        </a>
+
+        <h2>FAQ</h2>
+        <details><summary>Как работает память чата?</summary><p>Сохраняются последние 14 сообщений.</p></details>
+        <details><summary>Почему ответы иногда длинные?</summary><p>Модель настроена на подробные ответы.</p></details>
+    </div>
+</div>
+{% endblock %}

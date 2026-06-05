@@ -1,3 +1,4 @@
+/* ==================== BASE VARIABLES & THEMES ==================== */
 :root {
     --bg-primary: #0a0a0f;
     --bg-secondary: rgba(17, 17, 26, 0.88);
@@ -17,13 +18,68 @@
     --radius-md: 16px;
     --radius-sm: 12px;
 
-    --transition: all 0.25s ease;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
     /* Для Safari */
     --safe-top: env(safe-area-inset-top);
     --safe-bottom: env(safe-area-inset-bottom);
 }
 
+/* ==================== THEME VARIANTS ==================== */
+
+/* Стандартная (фиолетовая) */
+[data-theme="standard"] {
+    --accent: #8a2be2;
+    --accent-hover: #9d4dff;
+    --accent-glow: rgba(138, 43, 226, 0.45);
+}
+
+/* Премиум (золотая) */
+[data-theme="premium"] {
+    --accent: #f4c430;
+    --accent-hover: #ffd700;
+    --accent-glow: rgba(244, 196, 48, 0.5);
+    --border: rgba(244, 196, 48, 0.25);
+}
+
+/* Тёмная */
+[data-theme="dark"] {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: rgba(17, 17, 26, 0.95);
+    --accent: #8a2be2;
+}
+
+/* Светлая */
+[data-theme="light"] {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --accent: #7c3aed;
+    --border: rgba(0, 0, 0, 0.1);
+}
+
+/* Системная тема */
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] {
+        --bg-primary: #0a0a0f;
+        --bg-secondary: rgba(17, 17, 26, 0.88);
+        --text-primary: #ffffff;
+        --accent: #8a2be2;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    :root[data-theme="system"] {
+        --bg-primary: #f8f9fa;
+        --bg-secondary: #ffffff;
+        --text-primary: #111827;
+        --text-secondary: #6b7280;
+        --accent: #7c3aed;
+    }
+}
+
+/* ==================== BASE STYLES ==================== */
 * {
     margin: 0;
     padding: 0;
@@ -41,18 +97,28 @@ body {
 }
 
 body {
-    font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-    background:
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: 
         radial-gradient(circle at 20% 20%, rgba(138, 43, 226, 0.10), transparent 40%),
         radial-gradient(circle at 80% 10%, rgba(0, 123, 255, 0.08), transparent 35%),
         linear-gradient(180deg, #0a0a0f, #050507);
     color: var(--text-primary);
-    overflow: hidden;
+    transition: var(--transition);
+}
+
+/* Фон для пустого чата */
+body .chat-main.empty-chat {
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(138, 43, 226, 0.10), transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(0, 123, 255, 0.08), transparent 35%),
+        linear-gradient(180deg, #0a0a0f, #050507);
+}
+
+/* Основной контейнер */
+.app-shell, #app-shell {
+    background: var(--bg-primary);
+    padding-top: var(--safe-top);
+    min-height: 100dvh;
 }
 
 a {
@@ -60,33 +126,13 @@ a {
     text-decoration: none;
 }
 
-body.theme-light {
-    background: #f5f7fb;
-    color: #111827;
-}
-
-body.theme-dark,
-body.theme-system {
-    color-scheme: dark;
-}
-
-.app-shell {
-    min-height: 100dvh;
-}
-
-/* Фикс для Dynamic Island и status bar */
-#app-shell, .app-shell {
-    background: var(--bg-primary);
-    padding-top: var(--safe-top);
+/* Плавные переходы */
+body, .sidebar, .bubble, .chat-main, .message, .input-container {
+    transition: var(--transition);
 }
 
 @media (max-width: 768px) {
     body {
         overflow: auto;
     }
-}
-
-@font-face {
-    font-family: 'JetBrains Mono';
-    src: url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
 }

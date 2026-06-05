@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Настройки — MirGame AI DSS{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-card">
+
+        <div class="profile-header-actions">
+            <a href="{% url 'profile' %}" class="icon-link" title="Назад в профиль">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </a>
+            <a href="{% url 'chat_list' %}" class="icon-link" title="В чат">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+            </a>
+        </div>
+
+        <h1>Настройки</h1>
+
+        <form method="post" class="settings-form">
+            {% csrf_token %}
+
+            <!-- Выбор темы -->
+            <div class="form-group">
+                <label>Тема интерфейса</label>
+                <div class="theme-selector">
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="system" {% if settings.theme == 'system' %}checked{% endif %}>
+                        <span>Системная</span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="standard" {% if settings.theme == 'standard' %}checked{% endif %}>
+                        <span>Стандартная</span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="premium" {% if settings.theme == 'premium' %}checked{% endif %}>
+                        <span>Премиум</span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="dark" {% if settings.theme == 'dark' %}checked{% endif %}>
+                        <span>Тёмная</span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="light" {% if settings.theme == 'light' %}checked{% endif %}>
+                        <span>Светлая</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Выбор языка -->
+            <div class="form-group">
+                <label>Язык интерфейса</label>
+                <div class="theme-selector">
+                    <label class="theme-option">
+                        <input type="radio" name="language" value="ru" {% if settings.language == 'ru' %}checked{% endif %}>
+                        <span>Русский</span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="language" value="en" {% if settings.language == 'en' %}checked{% endif %}>
+                        <span>English</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button type="submit" class="primary-btn">
+                    Сохранить настройки
+                </button>
+                <a href="{% url 'profile' %}" class="secondary-btn">
+                    Отмена
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

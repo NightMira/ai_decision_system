@@ -38,10 +38,10 @@
                 <span class="profile-detail-label">Дата регистрации</span>
                 <span class="profile-detail-value">{{ user.date_joined|date:"d.m.Y" }}</span>
             </div>
-            <div class="profile-detail">
+            <!-- <div class="profile-detail">
                 <span class="profile-detail-label">Подписка</span>
                 <span class="profile-detail-value">Бесплатный тариф</span>
-            </div>
+            </div> -->
             <div class="profile-detail">
                 <span class="profile-detail-label">Чатов создано</span>
                 <span class="profile-detail-value">{{ user.chats.count }}</span>
@@ -61,11 +61,11 @@
                 ❓ Помощь
             </a>
 
-            <a href="{% url 'feedback' %}" class="secondary-btn">
+            <!-- <a href="{% url 'feedback' %}" class="secondary-btn">
                 💬 Обратная связь
-            </a>
+            </a> -->
 
-            <a href="{% url 'update_settings' %}" class="secondary-btn">
+            <a href="{% url 'settings' %}" class="secondary-btn">
                 ⚙️ Настройки
             </a>
 

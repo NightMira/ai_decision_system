@@ -1,6 +1,7 @@
 from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 
 from .models import (
     Chat,
@@ -116,26 +117,6 @@ def chat_view(request):
         }
     )
 
-
-@login_required
-def update_settings_view(request):
-    """Обновление настроек пользователя (тема, язык)"""
-    settings_obj, _ = UserSettings.objects.get_or_create(user=request.user)
-
-    if request.method == "POST":
-        theme = request.POST.get("theme")
-        language = request.POST.get("language")
-
-        if theme in {"system", "light", "dark"}:
-            settings_obj.theme = theme
-        if language in {"ru", "en"}:
-            settings_obj.language = language
-
-        settings_obj.save()
-
-    return redirect(request.META.get("HTTP_REFERER", "chat_list"))
-
-
 def register_view(request):
     """Регистрация пользователя"""
     if request.user.is_authenticated:
@@ -194,15 +175,56 @@ def profile_view(request):
 
     return render(request, "profile.html", {"profile": profile})
 
+# ==================== SETTINGS ====================
+@login_required
+def settings_view(request):
+    settings_obj, _ = UserSettings.objects.get_or_create(user=request.user)
+
+    if request.method == "POST":
+        theme = request.POST.get("theme")
+        language = request.POST.get("language")
+
+        if theme and theme in dict(UserSettings.THEME_CHOICES):
+            settings_obj.theme = theme
+        if language and language in dict(UserSettings.LANGUAGE_CHOICES):
+            settings_obj.language = language
+
+        settings_obj.save()
+        messages.success(request, "Настройки успешно сохранены.")
+        return redirect("settings")
+
+    return render(request, "settings.html", {
+        "settings": settings_obj,
+        "title": "Настройки"
+    })
+
+
+# ==================== ABOUT & HELP ====================
+@login_required
+def about_view(request):
+    return render(request, "about.html", {
+        "title": "Сведения о проекте"
+    })
+
+
+@login_required
+def help_view(request):
+    return render(request, "help.html", {
+        "title": "Помощь"
+    })
+
+
+# ==================== FEEDBACK ====================
 @login_required
 def feedback_view(request):
+    from .forms import FeedbackForm
+
     if request.method == "POST":
         form = FeedbackForm(request.POST)
         if form.is_valid():
             feedback = form.save(commit=False)
             feedback.user = request.user
             feedback.save()
-            # Можно добавить сообщение об успехе
             messages.success(request, "Спасибо! Ваше сообщение отправлено.")
             return redirect("profile")
     else:

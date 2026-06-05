@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Сведения — MirGame AI DSS{% endblock %}
+
+{% block content %}
+<div class="profile-page about-page">
+    <div class="profile-card">
+        <div class="profile-header-actions">
+            <a href="{% url 'profile' %}" class="icon-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </a>
+        </div>
+
+        <h1>О проекте</h1>
+        <p><strong>MirGame AI DSS</strong> — локальная система поддержки принятия решений на базе LLM.</p>
+
+        <h2>Технический стек</h2>
+        <ul>
+            <li>Django 5.2 + PostgreSQL</li>
+            <li>Ollama + Qwen2.5 3B</li>
+            <li>Клиентский Markdown (Marked.js + KaTeX)</li>
+            <li>Модульная архитектура frontend</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

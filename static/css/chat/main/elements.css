@@ -67,6 +67,58 @@
     animation: dots 1.4s steps(4, end) infinite;
 }
 
+#toast-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 90%;
+}
+
+.toast {
+    position: relative;
+    padding: 14px 48px 14px 24px;
+    border-radius: 12px;
+    color: white;
+    font-size: 0.96rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    animation: toastIn 0.3s ease forwards;
+    display: flex;
+    align-items: center;
+    min-width: 280px;
+}
+
+.toast-success { background: #4ade80; }
+.toast-error   { background: #ff6b6b; }
+
+.toast-close {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.75;
+    padding: 4px;
+    line-height: 1;
+}
+
+.toast-close:hover {
+    opacity: 1;
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translate(-50%, 30px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
 @keyframes dots {
     0% { content: '.'; }
     33% { content: '..'; }

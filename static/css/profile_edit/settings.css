@@ -1,0 +1,150 @@
+/* ==================== SETTINGS PAGE ==================== */
+
+.settings-form .form-group {
+    margin-bottom: 24px;
+}
+
+.settings-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* ==================== SEGMENTED THEME SELECTOR ==================== */
+
+.theme-selector {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 6px;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.theme-option {
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.theme-option input {
+    display: none;
+}
+
+.theme-option span {
+    display: block;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.98rem;
+    transition: all 0.3s ease;
+    color: var(--text-secondary);
+}
+
+.theme-option input:checked + span {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+    transform: translateY(-1px);
+}
+
+.theme-option:hover span:not(:checked) {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+/* ==================== ABOUT, HELP, FEEDBACK PAGES ==================== */
+
+.about-page .profile-card,
+.help-page .profile-card,
+.feedback-page .profile-card {
+    max-width: 780px;
+}
+
+.about-page .profile-card h1,
+.help-page .profile-card h1,
+.feedback-page .profile-card h1 {
+    margin-bottom: 24px;
+    font-size: 2.1rem;
+    text-align: center;
+}
+
+.about-page .profile-card h2,
+.help-page .profile-card h2,
+.feedback-page .profile-card h2  {
+    margin: 32px 0 16px;
+    font-size: 1.35rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+}
+
+/* FAQ (аккордеон) */
+details {
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+details summary {
+    padding: 16px 20px;
+    font-weight: 500;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.03);
+    transition: all 0.25s ease;
+}
+
+details summary:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+details[open] summary {
+    border-bottom: 1px solid var(--border);
+}
+
+details p {
+    padding: 18px 20px;
+    margin: 0;
+    line-height: 1.65;
+}
+
+/* Обратная связь */
+.feedback-form .form-group {
+    margin-bottom: 24px;
+}
+
+.feedback-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.feedback-form textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+/* Общие улучшения */
+.profile-card ul {
+    padding-left: 20px;
+    line-height: 1.7;
+}
+
+.profile-card li {
+    margin-bottom: 8px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .profile-card {
+        margin: 20px 12px;
+        padding: 28px 20px;
+    }
+    
+    .profile-card h1 {
+        font-size: 1.8rem;
+    }
+}

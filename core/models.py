@@ -50,6 +50,8 @@ class UserSettings(models.Model):
         ("system", "Системная"),
         ("light", "Светлая"),
         ("dark", "Тёмная"),
+        ("standard", "Стандартная (фиолетовая)"),   # текущая тема
+        ("premium", "Премиум (золотая)"),           # будет доступна при подписке
     ]
 
     LANGUAGE_CHOICES = [
@@ -65,15 +67,21 @@ class UserSettings(models.Model):
     )
 
     theme = models.CharField(
-        "Тема", max_length=20, choices=THEME_CHOICES, default="system"
+        "Тема интерфейса",
+        max_length=20,
+        choices=THEME_CHOICES,
+        default="standard",          # по умолчанию — стандартная фиолетовая
     )
 
     language = models.CharField(
-        "Язык интерфейса", max_length=10, choices=LANGUAGE_CHOICES, default="ru"
+        "Язык интерфейса",
+        max_length=10,
+        choices=LANGUAGE_CHOICES,
+        default="ru",
     )
 
-    created_at = models.DateTimeField("Создан", auto_now_add=True)
-    updated_at = models.DateTimeField("Обновлён", auto_now=True)
+    created_at = models.DateTimeField("Создано", auto_now_add=True)
+    updated_at = models.DateTimeField("Обновлено", auto_now=True)
 
     class Meta:
         verbose_name = "Настройки пользователя"
