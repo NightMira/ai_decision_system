@@ -36,6 +36,45 @@ SYSTEM_PROMPT = """
 Будь точным и лаконичным.
 """.strip()
 
+def generate_chat_title(prompt: str, first_answer: str) -> str:
+    """
+    Генерирует короткое и понятное название чата на основе первого сообщения и ответа.
+    """
+    try:
+        title_prompt = f"""
+        Создай короткое (3-6 слов) и ёмкое название для чата на русском языке.
+
+        Первый запрос пользователя: "{prompt}"
+        Ответ модели: "{first_answer[:300]}..."
+
+        Название должно быть:
+        - Информативным
+        - Без кавычек и спецсимволов
+        - Максимум 60 символов
+        """
+
+        response = requests.post(
+            f"{OLLAMA_HOST}/api/generate",
+            json={
+                "model": OLLAMA_MODEL,
+                "prompt": title_prompt,
+                "stream": False,
+                "options": {"temperature": 0.7, "num_predict": 100}
+            },
+            timeout=30,
+        )
+
+        if response.status_code == 200:
+            title = response.json().get("response", "").strip()
+            # Очищаем от лишнего
+            title = title.strip('"').strip("'").strip()
+            return title[:60]
+        
+    except Exception as e:
+        print(f"[Auto Title] Error: {e}")
+
+    # Fallback
+    return prompt[:55] + ("..." if len(prompt) > 55 else "")
 
 def get_chat_messages(chat, max_messages: int = 14):
     """Формирует историю сообщений с фиксированным ограничением контекста"""

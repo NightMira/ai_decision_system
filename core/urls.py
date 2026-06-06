@@ -5,6 +5,7 @@ from .views import (
 	chat_view,
 	feedback_view,
 	logout_view,
+    global_search_view,
 	profile_edit_view,
 	profile_view,
 	register_view,
@@ -17,6 +18,8 @@ from .views import (
 urlpatterns = [
 	path("", chat_view, name="chat_list"),
     path("register/", register_view, name="register"),
+
+    path("search/", global_search_view, name="global_search"),
     
     # Профиль
     path("profile/", profile_view, name="profile"),

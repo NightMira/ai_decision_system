@@ -1,3 +1,4 @@
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
@@ -10,7 +11,7 @@ from .models import (
     UserRequest,
     UserSettings,
 )
-from .services.ai_service import generate_response, OLLAMA_MODEL
+from .services.ai_service import generate_chat_title, generate_response, OLLAMA_MODEL
 from .forms import (
     FeedbackForm,
     RegisterForm,
@@ -18,35 +19,33 @@ from .forms import (
     UserSettingsForm,
 )
 
+from asgiref.sync import sync_to_async
+import asyncio
 
 @login_required
 def chat_view(request):
-    """Основное представление чата с поддержкой контекстной памяти (Этап 8)"""
+    """Основное представление чата"""
     user = request.user
     answer = None
     elapsed = None
     prompt = ""
 
-    # Определяем активный чат
     chat_id = request.POST.get("chat_id") or request.GET.get("chat")
     chat = None
 
     if chat_id:
         chat = get_object_or_404(Chat, id=chat_id, user=user)
 
-    # Обработка нового сообщения
     if request.method == "POST":
         prompt = request.POST.get("prompt", "").strip()
 
         if prompt:
-            # Создаём новый чат, если пользователь начал без выбора
             if not chat:
                 chat = Chat.objects.create(
                     user=user,
-                    title=prompt[:60] + ("..." if len(prompt) > 60 else "")
+                    title="Новый чат"
                 )
 
-            # Сохраняем запрос пользователя
             user_request = UserRequest.objects.create(
                 user=user,
                 chat=chat,
@@ -55,10 +54,8 @@ def chat_view(request):
             )
 
             try:
-                # Генерация ответа с полным контекстом диалога
                 answer, elapsed = generate_response(prompt, chat=chat)
 
-                # Сохраняем ответ модели
                 Response.objects.create(
                     request=user_request,
                     recommendation=answer,
@@ -66,15 +63,18 @@ def chat_view(request):
                     model_name=OLLAMA_MODEL,
                 )
 
-                # Обновляем статус
                 user_request.status = "COMPLETED"
                 user_request.save(update_fields=["status", "updated_at"])
 
-                # Обновляем время активности чата
+                # ==================== АСИНХРОННОЕ АВТО-НАЗВАНИЕ ====================
+                if chat.title == "Новый чат" or len(chat.title) < 10:
+                    # Запускаем генерацию названия в фоне, не блокируя ответ пользователю
+                    asyncio.create_task(generate_chat_title_async(chat, prompt, answer))
+
                 chat.save()
 
             except Exception as exc:
-                answer = f"Ошибка генерации ответа: {exc}"
+                answer = f"Ошибка генерации: {exc}"
                 user_request.status = "ERROR"
                 user_request.save(update_fields=["status", "updated_at"])
 
@@ -91,6 +91,7 @@ def chat_view(request):
         for req in requests_qs:
             # Сообщение пользователя
             messages.append({
+                "id": req.id,
                 "role": "user",
                 "content": req.text,
                 "created_at": req.created_at,
@@ -98,6 +99,7 @@ def chat_view(request):
             # Ответ модели
             if hasattr(req, "response") and req.response:
                 messages.append({
+                    "id": req.response.id,
                     "role": "assistant",
                     "content": req.response.recommendation,
                     "created_at": req.response.created_at,
@@ -116,6 +118,18 @@ def chat_view(request):
             "elapsed": elapsed,
         }
     )
+
+# ==================== АСИНХРОННАЯ ГЕНЕРАЦИЯ ЗАГОЛОВКА ====================
+async def generate_chat_title_async(chat, prompt, answer):
+    """Асинхронная генерация названия чата"""
+    try:
+        new_title = generate_chat_title(prompt, answer)
+        if new_title and len(new_title.strip()) > 5:
+            chat.title = new_title.strip()[:60]
+            await sync_to_async(chat.save)()
+            print(f"[Auto Title] Updated: {chat.title}")
+    except Exception as e:
+        print(f"[Auto Title] Background error: {e}")
 
 def register_view(request):
     """Регистрация пользователя"""
@@ -140,6 +154,47 @@ def register_view(request):
 
     return render(request, "auth/register.html", {"form": form})
 
+@login_required
+def global_search_view(request):
+    query = request.GET.get('q', '').strip()
+    if len(query) < 2:
+        return JsonResponse({'results': []})
+
+    results = []
+
+    # Поиск в запросах пользователя
+    requests = UserRequest.objects.filter(
+        user=request.user,
+        text__icontains=query
+    ).select_related('chat')[:15]
+
+    for req in requests:
+        results.append({
+            'chat_id': req.chat.id,
+            'message_id': req.id,                    # ← важно
+            'chat_title': req.chat.title,
+            'type': 'user',
+            'text': req.text[:150] + ('...' if len(req.text) > 150 else ''),
+            'matched': query
+        })
+
+    # Поиск в ответах модели
+    responses = Response.objects.filter(
+        request__user=request.user,
+        recommendation__icontains=query
+    ).select_related('request__chat')[:15]
+
+    for resp in responses:
+        results.append({
+            'chat_id': resp.request.chat.id,
+            'message_id': resp.request.id,           # ← важно
+            'chat_title': resp.request.chat.title,
+            'type': 'assistant',
+            'text': resp.recommendation[:150] + ('...' if len(resp.recommendation) > 150 else ''),
+            'matched': query
+        })
+
+    return JsonResponse({'results': results})
 
 @login_required
 def profile_edit_view(request):

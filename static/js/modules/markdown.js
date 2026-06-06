@@ -21,7 +21,15 @@ export function initMarkdown() {
                 mangle: false
             });
 
-            html = DOMPurify.sanitize(html);
+            html = DOMPurify.sanitize(html , {
+                ALLOWED_TAGS: ['p','br','h1','h2','h3','h4','h5','h6','ul','ol','li',
+                            'strong','em','code','pre','blockquote','table','thead',
+                            'tbody','tr','th','td','a','img'],
+                ALLOWED_ATTR: ['href', 'src', 'alt', 'class'],
+                FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed'],
+                FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover'],
+                ADD_ATTR: ['target'] // для ссылок
+            });
             el.innerHTML = html;
 
             // Улучшение блоков кода

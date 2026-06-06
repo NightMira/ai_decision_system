@@ -53,6 +53,17 @@
     color: var(--text-secondary);
 }
 
+.message-highlight {
+    animation: messagePulse 2.5s ease;
+    background: rgba(138, 43, 226, 0.25) !important;
+    border-left: 4px solid var(--accent);
+}
+
+@keyframes messagePulse {
+    0%   { background: rgba(138, 43, 226, 0.4); }
+    100% { background: rgba(138, 43, 226, 0.15); }
+}
+
 @media (max-width: 768px) {
     .messages {
         padding: 16px 20px;

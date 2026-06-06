@@ -10,7 +10,7 @@
 			<div class="sidebar-action">
 				<button 
 				class="icon-link" 
-				id="search-global" 
+				id="sidebar-search-global" 
 				title="Поиск по всем сообщениям">
 
 					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -83,7 +83,7 @@
 			</svg>
 		</button>
 		
-		<button class="icon-link" id="search-global" title="Поиск по всем сообщениям">
+		<button class="icon-link" id="bubble-search-global" title="Поиск по всем сообщениям">
 			<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
 				<circle cx="11" cy="11" r="8"></circle>
 				<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -104,14 +104,22 @@
 	<section class="messages" id="messages">
 		{% if messages %}
 			{% for message in messages %}
-				<div class="message {% if message.role == 'user' %}user-message{% else %}assistant-message{% endif %}" data-role="{{ message.role }}">
+				<div class="message {% if message.role == 'user' %}user-message{% else %}assistant-message{% endif %}" data-message-id="{{ message.id|default:'' }}" data-role="{{ message.role }}">
 					<div class="message-role">
 						{% if message.role == 'user' %}Вы{% else %}AI{% endif %}
 					</div>
 					
-					<div class="message-content markdown-body" data-raw="{{ message.content }}">
-						<!-- Будет заполнено через JS -->
+					<!-- Для пользовательских сообщений — безопасно -->
+					{% if message.role == 'user' %}
+					<div class="message-content">
+						{{ message.content|linebreaksbr }}
 					</div>
+					{% else %}
+					<!-- Для ответов ИИ — через Markdown -->
+					<div class="message-content markdown-body" data-raw="{{ message.content }}">
+						<!-- Заполняется через JS -->
+					</div>
+					{% endif %}
 					
 					{% if message.elapsed %}
 						<div class="message-meta">
