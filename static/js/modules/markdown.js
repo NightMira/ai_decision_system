@@ -1,5 +1,5 @@
 // =============================================
-// modules/markdown.js — Markdown rendering
+// js/modules/markdown.js — Markdown rendering
 // =============================================
 
 export function initMarkdown() {

@@ -1,3 +1,5 @@
+# core/middleware.py
+
 import logging
 
 suspicious_logger = logging.getLogger('suspicious')

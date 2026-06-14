@@ -1,3 +1,5 @@
+/* css/chat/sidebar/chat_list.css */
+
 .chat-list {
     flex: 1;
     min-height: 0;
@@ -8,14 +10,19 @@
     padding-right: 4px;
 }
 
+/* ==================== CHAT ITEM ==================== */
 .chat-item {
-    display: block;
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    border-radius: var(--radius-md);
     background: rgba(255, 255, 255, 0.03);
     color: var(--text-secondary);
     text-decoration: none;
     transition: var(--transition);
+    position: relative;
 }
 
 .chat-item:hover {
@@ -27,4 +34,86 @@
     background: rgba(138, 43, 226, 0.14);
     color: #ffffff;
     border: 1px solid rgba(138, 43, 226, 0.25);
+    border-left: 3px solid var(--accent);
+}
+
+.chat-item.pinned {
+    background: rgba(138, 43, 226, 0.08);
+    order: -1; /* Закреплённые сверху */
+}
+
+/* Основная ссылка */
+.chat-item-link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-primary);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.chat-item-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Действия */
+.chat-item-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.chat-item:hover .chat-item-actions {
+    opacity: 1;
+}
+
+.chat-action-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chat-action-btn:hover {
+    background: rgba(138, 43, 226, 0.25);
+    color: var(--accent);
+    transform: scale(1.1);
+}
+
+.chat-action-btn.delete-btn:hover {
+    background: rgba(255, 70, 70, 0.25);
+    color: #ff6b6b;
+}
+
+/* Закреплённый чат — иконка всегда видна */
+.chat-item.pinned .chat-action-btn.pin-btn {
+    color: #ffd700;
+    opacity: 1;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .chat-item-actions {
+        opacity: 1;
+    }
+    
+    .chat-action-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
 }

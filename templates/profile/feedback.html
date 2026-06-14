@@ -1,0 +1,96 @@
+<!-- templates/profile/feedback.html -->
+
+{% extends "base.html" %}
+
+{% block title %}Обратная связь — MirGame AI DSS{% endblock %}
+
+{% block content %}
+<div class="profile-page feedback-page">
+    <div class="profile-card">
+
+        <!-- Верхняя навигация -->
+        <div class="profile-header-actions">
+            <a href="{% url 'profile' %}" class="icon-link" title="Назад в профиль">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </a>
+            <a href="{% url 'chat_list' %}" class="icon-link" title="В чат">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+            </a>
+        </div>
+
+        <h1>Обратная связь</h1>
+        <p class="feedback-subtitle">Помогите нам сделать проект лучше</p>
+
+        <form id="feedback-form" class="feedback-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Тип обращения</label>
+                <select name="feedback_type" id="feedback_type" class="form-control">
+                    <option value="bug">🐛 Ошибка</option>
+                    <option value="feature">💡 Предложение</option>
+                    <option value="question">❓ Вопрос</option>
+                    <option value="other">📝 Другое</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Тема</label>
+                <input type="text" name="subject" id="subject" class="form-control" placeholder="Кратко опишите суть" required>
+            </div>
+
+            <div class="form-group">
+                <label>Ваше сообщение</label>
+                <textarea name="message" id="message" class="form-control" rows="6" placeholder="Подробное описание..." required></textarea>
+            </div>
+
+            <div class="profile-actions">
+                <button type="submit" class="primary-btn" id="submit-feedback-btn">
+                    📤 Отправить сообщение
+                </button>
+                <a href="{% url 'profile' %}" class="secondary-btn">
+                    Отмена
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<script type="module">
+    import { sendFeedback } from '/static/js/modules/feedback.js';
+    
+    const form = document.getElementById('feedback-form');
+    const submitBtn = document.getElementById('submit-feedback-btn');
+    
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const feedbackType = document.getElementById('feedback_type').value;
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+        
+        if (!subject || !message) {
+            alert('Пожалуйста, заполните все поля');
+            return;
+        }
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+        
+        const success = await sendFeedback(feedbackType, subject, message);
+        
+        if (success) {
+            window.location.href = '/profile/';
+        } else {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '📤 Отправить сообщение';
+        }
+    });
+</script>
+{% endblock %}

@@ -1,4 +1,6 @@
+<!-- templates/auth/register.html -->
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Регистрация{% endblock %}
 
@@ -7,24 +9,69 @@
     <div class="auth-card">
         <h1>Создание аккаунта</h1>
 
-        <form method="post" class="auth-form">
+        <!-- Блок ошибок (изначально скрыт) -->
+        <div id="register-error" class="auth-error" style="display: none;"></div>
+
+        <form id="register-form" class="auth-form" novalidate>
             {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="username">Имя пользователя <span class="required">*</span></label>
+                <input type="text" 
+                       name="username" 
+                       id="username" 
+                       class="form-control"
+                       placeholder="Придумайте имя пользователя"
+                       required 
+                       autocomplete="username"
+                       autofocus>
+                <span class="help-text">Только латинские буквы, цифры, _ и -. Минимум 3 символа.</span>
+                <div class="field-error" data-field="username"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" 
+                       name="email" 
+                       id="email" 
+                       class="form-control"
+                       placeholder="your@email.com"
+                       required 
+                       autocomplete="email">
+                <div class="field-error" data-field="email"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль <span class="required">*</span></label>
+                <input type="password" 
+                       name="password" 
+                       id="password" 
+                       class="form-control"
+                       placeholder="Минимум 8 символов"
+                       required 
+                       minlength="8"
+                       autocomplete="new-password">
+                <span class="help-text">Минимум 8 символов. Не используйте простые пароли.</span>
+                <div class="field-error" data-field="password"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password_confirm">Подтверждение пароля <span class="required">*</span></label>
+                <input type="password" 
+                       name="password_confirm" 
+                       id="password_confirm" 
+                       class="form-control"
+                       placeholder="Повторите пароль"
+                       required 
+                       autocomplete="new-password">
+                <div class="field-error" data-field="password_confirm"></div>
+            </div>
 
-            {% for field in form %}
-                <div class="form-group">
-                    {{ field.label_tag }}
-                    {{ field }}
-
-                    {% if field.errors %}
-                        <div class="form-errors">
-                            {{ field.errors }}
-                        </div>
-                    {% endif %}
-                </div>
-            {% endfor %}
-
-            <button type="submit" class="primary-btn auth-submit">
-                Зарегистрироваться
+            <button type="submit" class="primary-btn auth-submit" id="register-submit-btn">
+                <span class="btn-text">Зарегистрироваться</span>
+                <span class="btn-loader" style="display: none;">
+                    <span class="spinner"></span> Регистрация...
+                </span>
             </button>
         </form>
 
@@ -34,4 +81,8 @@
         </p>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- <script type="module" src="{% static 'js/pages/register.js' %}"></script> -->
 {% endblock %}
